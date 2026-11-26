@@ -17,20 +17,20 @@
 
 | Section | Topic |
 |---|---|
-| [Dev setup](#dev-setup) | Xcode + VS Code tooling: XcodeGen, SwiftLint, format on save, hot reload, snippets |
-| [09](#09-diagnostics-and-observability) | Diagnostics — upload status, integrity and cleanup, bundle, logging |
-| [Testing](#testing-strategy) | Test layers, rules, coverage |
-| [17](#17-cicd-and-testflight) | CI/CD and TestFlight |
-| [18](#18-push-notifications-and-deep-links) | Push notifications and deep links |
-| [19](#19-performance-profiling-with-instruments) | Performance profiling with Instruments |
+| [Dev setup](#b-dev-setup) | Xcode + VS Code tooling: XcodeGen, SwiftLint, format on save, hot reload, snippets |
+| [09](#c-diagnostics-and-observability) | Diagnostics — upload status, integrity and cleanup, bundle, logging |
+| [Testing](#d-testing-strategy) | Test layers, rules, coverage |
+| [17](#e-cicd-and-testflight) | CI/CD and TestFlight |
+| [18](#f-push-notifications-and-deep-links) | Push notifications and deep links |
+| [19](#g-performance-profiling-with-instruments) | Performance profiling with Instruments |
 
 ---
 
-- [Beginner terms](#beginner-terms)
+- [Beginner terms](#a-beginner-terms)
 
 </dd></dl>
 
-## Beginner terms
+## A. Beginner terms
 
 <dl><dd>
 
@@ -42,21 +42,21 @@
 
 </dd></dl>
 
-## Dev setup
+## B. Dev setup
 
 <dl><dd>
 
 - Tooling for working on SiteLog in Xcode and VS Code side by side.
 
-1. [First-time setup](#1-first-time-setup)
-2. [XcodeGen](#2-xcodegen)
-3. [SwiftLint and swift-format](#3-swiftlint-and-swift-format)
-4. [Format on save in Xcode](#4-format-on-save-in-xcode)
-5. [Hot reload](#5-hot-reload)
-6. [Code snippets](#6-code-snippets)
-7. [VS Code](#7-vs-code)
-8. [Rules for working in both editors](#8-rules-for-working-in-both-editors)
-9. [Troubleshooting](#9-troubleshooting)
+1. [First-time setup](#i-first-time-setup)
+2. [XcodeGen](#ii-xcodegen)
+3. [SwiftLint and swift-format](#iii-swiftlint-and-swift-format)
+4. [Format on save in Xcode](#iv-format-on-save-in-xcode)
+5. [Hot reload](#v-hot-reload)
+6. [Code snippets](#vi-code-snippets)
+7. [VS Code](#vii-vs-code)
+8. [Rules for working in both editors](#viii-rules-for-working-in-both-editors)
+9. [Troubleshooting](#ix-troubleshooting)
 
 ```mermaid
 flowchart LR
@@ -68,14 +68,14 @@ flowchart LR
     D --> B["buildServer.json<br/>→ sourcekit-lsp"]
 ```
 
-### 1. First-time setup
+### I. First-time setup
 
 <dl><dd>
 
 | Step | Action |
 |---|---|
 | 1 | Xcode with an iPhone simulator; `brew install xcodegen xcode-build-server swiftlint xcbeautify` |
-| 2 | Optional, hot reload: [InjectionNext](https://github.com/johnno1962/InjectionNext/releases) in `/Applications` ([§5](#5-hot-reload)) |
+| 2 | Optional, hot reload: [InjectionNext](https://github.com/johnno1962/InjectionNext/releases) in `/Applications` ([§5](#v-hot-reload)) |
 | 3 | `xcodegen generate` |
 | 4 | Open the repo root in VS Code; install the recommended extensions ([`.vscode/extensions.json`](../../.vscode/extensions.json)) |
 | 5 | Build once (Xcode ⌘B or F5) → Command Palette → **SweetPad: Generate Build Server Config** → **Swift: Restart LSP Server** |
@@ -86,11 +86,11 @@ flowchart LR
 
 </dd></dl>
 
-### 2. XcodeGen
+### II. XcodeGen
 
 <dl><dd>
 
-- Why: [D08](00-overview.md#d08--xcodegen-owns-the-xcode-project).
+- Why: [D08](00-overview.md#viii-d08--xcodegen-owns-the-xcode-project).
 - `SiteLog.xcodeproj` is generated from [`project.yml`](../../project.yml); never edit the `.pbxproj` by hand.
 
 | When | Action |
@@ -117,7 +117,7 @@ flowchart LR
 
 </dd></dl>
 
-### 3. SwiftLint and swift-format
+### III. SwiftLint and swift-format
 
 <dl><dd>
 
@@ -156,7 +156,7 @@ flowchart LR
 
 </dd></dl>
 
-### 4. Format on save in Xcode
+### IV. Format on save in Xcode
 
 <dl><dd>
 
@@ -184,7 +184,7 @@ flowchart LR
 
 </dd></dl>
 
-### 5. Hot reload
+### V. Hot reload
 
 <dl><dd>
 
@@ -215,7 +215,7 @@ flowchart LR
 
 </dd></dl>
 
-### 6. Code snippets
+### VI. Code snippets
 
 <dl><dd>
 
@@ -239,7 +239,7 @@ flowchart LR
 
 </dd></dl>
 
-### 7. VS Code
+### VII. VS Code
 
 <dl><dd>
 
@@ -279,7 +279,7 @@ keybindings): Command Palette → **Preferences: Open Keyboard Shortcuts (JSON)*
 
 </dd></dl>
 
-### 8. Rules for working in both editors
+### VIII. Rules for working in both editors
 
 <dl><dd>
 
@@ -289,11 +289,11 @@ keybindings): Command Palette → **Preferences: Open Keyboard Shortcuts (JSON)*
 | Config changes go through `project.yml` | `xcodegen` overwrites the Xcode UI |
 | After `xcodegen`, let Xcode reload (**Revert**) | Reads the new `project.pbxproj` from disk |
 | Previews, Instruments, signing: Xcode | No VS Code equivalent |
-| Both editors format with `.swift-format` | Xcode via Hammerspoon ([§4](#4-format-on-save-in-xcode)) |
+| Both editors format with `.swift-format` | Xcode via Hammerspoon ([§4](#iv-format-on-save-in-xcode)) |
 
 </dd></dl>
 
-### 9. Troubleshooting
+### IX. Troubleshooting
 
 <dl><dd>
 
@@ -315,7 +315,7 @@ keybindings): Command Palette → **Preferences: Open Keyboard Shortcuts (JSON)*
 
 </dd></dl>
 
-## 09. Diagnostics and observability
+## C. Diagnostics and observability
 
 <dl><dd>
 
@@ -324,7 +324,7 @@ keybindings): Command Palette → **Preferences: Open Keyboard Shortcuts (JSON)*
 **Goal:** users answer "where are my photos?" themselves; one exported file is enough for a developer
 to diagnose; cleanup can never delete anything not yet uploaded.
 
-### 09.1 Upload status screen
+### I. Upload status screen
 
 <dl><dd>
 
@@ -342,7 +342,7 @@ Session 05 Sep — Ánh Dương Tower
 
 </dd></dl>
 
-### 09.2 Integrity checks and cleanup
+### II. Integrity checks and cleanup
 
 <dl><dd>
 
@@ -365,7 +365,7 @@ Session 05 Sep — Ánh Dương Tower
 
 </dd></dl>
 
-### 09.3 Diagnostic bundle and status flags
+### III. Diagnostic bundle and status flags
 
 <dl><dd>
 
@@ -385,7 +385,7 @@ Session 05 Sep — Ánh Dương Tower
 
 </dd></dl>
 
-### 09.4 App-wide logging
+### IV. App-wide logging
 
 <dl><dd>
 
@@ -394,7 +394,7 @@ Session 05 Sep — Ánh Dương Tower
 - Every action logs with data, successes included; every `catch` logs `String(reflecting:)`; no
   `print` (CI greps for it).
 - Firebase Crashlytics initializes first; non-fatals via `Crashlytics.crashlytics().record(error:)`
-  with the same structured data ([D07](00-overview.md#d07--firebase-crashlytics)).
+  with the same structured data ([D07](00-overview.md#vii-d07--firebase-crashlytics)).
 
 ```swift
 enum DiagnosticsConstants {
@@ -427,11 +427,11 @@ enum DiagnosticsConstants {
 
 </dd></dl>
 
-## Testing strategy
+## D. Testing strategy
 
 <dl><dd>
 
-- Libraries and why: [D06](00-overview.md#d06--test-libraries).
+- Libraries and why: [D06](00-overview.md#vi-d06--test-libraries).
 - Per-feature test lists live in each spec's **Tests** block; this section sets the rules.
 
 | Layer | Target | Tool | What |
@@ -445,7 +445,7 @@ enum DiagnosticsConstants {
 | Presentation | `SiteLogTests/Presentation` | Swift Testing | Planned: view models built on test doubles in `SiteLogTests/Doubles/` through `init`, no container |
 | Screens | `SiteLogTests/Snapshots` | swift-snapshot-testing | Optional, last (F18 step 10): each screen light, dark, `accessibility3` |
 | Flows | `SiteLogUITests` | XCUITest | Planned: smoke paths only, unlock → projects → capture → report |
-| Backend | [site-log-be](https://github.com/DAMHONGDUC/site-log-be) `test/` | vitest | Its own CI; run next to the app: [03-backend §12](03-backend.md#12-testing-against-a-local-backend) |
+| Backend | [site-log-be](https://github.com/DAMHONGDUC/site-log-be) `test/` | vitest | Its own CI; run next to the app: [03-backend §12](03-backend.md#l-testing-against-a-local-backend) |
 
 **Rules**
 
@@ -472,14 +472,14 @@ enum DiagnosticsConstants {
 
 </dd></dl>
 
-## 17. CI/CD and TestFlight
+## E. CI/CD and TestFlight
 
 <dl><dd>
 
 - Current CI is defined in [`.github/workflows/pr-checks.yml`](../../.github/workflows/pr-checks.yml).
 - `fastlane/Fastfile` currently contains one lane: `test`.
 
-### Current workflow
+### I. Current workflow
 
 <dl><dd>
 
@@ -496,7 +496,7 @@ enum DiagnosticsConstants {
 
 </dd></dl>
 
-### Planned release workflow
+### II. Planned release workflow
 
 <dl><dd>
 
@@ -510,7 +510,7 @@ enum DiagnosticsConstants {
 
 </dd></dl>
 
-## 18. Push notifications and deep links
+## F. Push notifications and deep links
 
 <dl><dd>
 
@@ -523,10 +523,10 @@ shared `DeepLink` type; a link during cold launch is not lost.
 
 - Format `sitelog://<route>/<id>` (`session/42`, `issue/7`); wrong scheme, unknown route or missing
   id is ignored and logged. The parser is pure; ids are opaque data.
-- Delivery: Firebase Cloud Messaging → APNs ([D21](00-overview.md#d21--firebase-cloud-messaging-for-push)); the APNs key is uploaded to the Firebase project, never shipped.
+- Delivery: Firebase Cloud Messaging → APNs ([D21](00-overview.md#xxi-d21--firebase-cloud-messaging-for-push)); the APNs key is uploaded to the Firebase project, never shipped.
 - Payload (FCM, `platform: "ios"`): `notification` (title, body) + data `deepLink` (`sitelog://session/<id>`), `account` (uid hash — ignore it when it is not the signed-in user); a destination only,
   state comes from the local store. Routes: `session`, `issue`, `project` (opens that project; with `kind: dueSoon` its Issues filtered to due tomorrow).
-- Kinds (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §10](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#10-devices)): You → Notifications (N4) has one switch per kind; the chosen list is sent as `kinds` with `POST /devices`, so each device keeps its own choices. F16 ships only `uploadsVerified` (one switch); the other kinds and `kinds` arrive with F19.
+- Kinds (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §10](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#j-devices)): You → Notifications (N4) has one switch per kind; the chosen list is sent as `kinds` with `POST /devices`, so each device keeps its own choices. F16 ships only `uploadsVerified` (one switch); the other kinds and `kinds` arrive with F19.
 - Authorization is requested on first launch, right after sign-in or Continue offline: the N1 screen explains why, then the system prompt (N2). iOS shows that prompt only once; after a denial, You → Notifications (N4) shows "Off" and opens iOS Settings.
 - Token: APNs token → `Messaging.messaging().apnsToken`; the FCM token from `MessagingDelegate` goes to `POST /devices`, logged truncated, re-sent when it changes.
 - Routing: `URL / push → parser → router (pending) → tab + <Feature>Route pushed on that tab’s NavigationCoordinator` (D19). The router
@@ -559,7 +559,7 @@ shared `DeepLink` type; a link during cold launch is not lost.
 
 </dd></dl>
 
-## 19. Performance profiling with Instruments
+## G. Performance profiling with Instruments
 
 <dl><dd>
 
