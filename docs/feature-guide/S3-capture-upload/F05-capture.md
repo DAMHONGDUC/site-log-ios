@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S3](README.md) · 24h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,41 +11,41 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — capture row](#1-contract--capture-row)
-4. [2. Domain — record a capture](#2-domain--record-a-capture)
-5. [3. Fake data — camera and media in memory](#3-fake-data--camera-and-media-in-memory)
-6. [4. View models — wire the camera](#4-view-models--wire-the-camera)
-7. [5. Local — camera, disk, SHA-256](#5-local--camera-disk-sha-256)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [7. Sync — captures join the engine](#7-sync--captures-join-the-engine)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — capture row](#c-contract--capture-row)
+4. [2. Domain — record a capture](#d-domain--record-a-capture)
+5. [3. Fake data — camera and media in memory](#e-fake-data--camera-and-media-in-memory)
+6. [4. View models — wire the camera](#f-view-models--wire-the-camera)
+7. [5. Local — camera, disk, SHA-256](#g-local--camera-disk-sha-256)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [7. Sync — captures join the engine](#i-sync--captures-join-the-engine)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** a photo is captured, written, hashed and linked to a location — offline, before any upload exists.
 - **Demo — offline:** airplane mode → project → location → photo with its hash; relaunch shows it.
 - **Demo — signed in:** the capture row (not the bytes) appears on the second device; bytes come with F06.
-- **Spec:** [02 Capture pipeline](../../feature-docs/01-field-work.md#02-capture-pipeline)
+- **Spec:** [02 Capture pipeline](../../feature-docs/01-field-work.md#c-capture-pipeline)
 - **Starts from:** F03 (`Capture` entity, `CaptureRepository`) and F04 (sync engine).
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs).
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--capture-row) | Contract | 1h | not start | `CaptureDTO` and table columns |
-| [2](#2-domain--record-a-capture) | Domain | 1h | not start | `CameraRepository`, `RecordCaptureUseCase` |
-| [3](#3-fake-data--camera-and-media-in-memory) | Fake data | 2h | not start | Real `CameraRepositoryImpl` over a bundled photo and in-memory media |
-| [4](#4-view-models--wire-the-camera) | View models | 3h | not start | Camera and review screens |
-| [5](#5-local--camera-disk-sha-256) | Local | 14h | not start | `AVCaptureSession`, files on disk, streamed SHA-256 |
-| [6](#6-backend--in-site-log-be) | Backend | 2h | not start | site-log-be F05: `0003_captures.sql` |
-| [7](#7-sync--captures-join-the-engine) | Sync | 1h | not start | Captures syncable, insert-only |
+| [1](#c-contract--capture-row) | Contract | 1h | not start | `CaptureDTO` and table columns |
+| [2](#d-domain--record-a-capture) | Domain | 1h | not start | `CameraRepository`, `RecordCaptureUseCase` |
+| [3](#e-fake-data--camera-and-media-in-memory) | Fake data | 2h | not start | Real `CameraRepositoryImpl` over a bundled photo and in-memory media |
+| [4](#f-view-models--wire-the-camera) | View models | 3h | not start | Camera and review screens |
+| [5](#g-local--camera-disk-sha-256) | Local | 14h | not start | `AVCaptureSession`, files on disk, streamed SHA-256 |
+| [6](#h-backend--in-site-log-be) | Backend | 2h | not start | site-log-be F05: `0003_captures.sql` |
+| [7](#i-sync--captures-join-the-engine) | Sync | 1h | not start | Captures syncable, insert-only |
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -80,11 +80,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — capture row
+## C. Contract — capture row
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -104,17 +104,17 @@ flowchart LR
     Contract --> SQL["0004_captures.sql"]
 ```
 
-- **Check:** DTO fields match the [captures columns](../../feature-docs/03-backend.md#63-synced-tables).
+- **Check:** DTO fields match the [captures columns](../../feature-docs/03-backend.md#iii-synced-tables).
 
 </dd></dl>
 
 </dd></dl>
 
-## 2. Domain — record a capture
+## D. Domain — record a capture
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -141,11 +141,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 3. Fake data — camera and media in memory
+## E. Fake data — camera and media in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -170,11 +170,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — wire the camera
+## F. View models — wire the camera
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -195,7 +195,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -206,16 +206,16 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — camera, disk, SHA-256
+## G. Local — camera, disk, SHA-256
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the two data source `Impl`s keep their types; inside, the real camera and the real disk. Split into tasks: camera · files and hash · demo.
-- **Spec:** [02.1](../../feature-docs/01-field-work.md#021-session-and-state), [02.2](../../feature-docs/01-field-work.md#022-metadata-and-hashing)
+- **Spec:** [02.1](../../feature-docs/01-field-work.md#i-session-and-state), [02.2](../../feature-docs/01-field-work.md#ii-metadata-and-hashing)
 
 | Action | File | Holds |
 |---|---|---|
@@ -236,7 +236,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -248,17 +248,17 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** capture rows sync; evidence fields can never change on the server.
 - **Built in:** [F05 Captures](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S3-capture-upload/F05-captures.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#63-synced-tables).
+- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -277,11 +277,11 @@ erDiagram
 
 </dd></dl>
 
-## 7. Sync — captures join the engine
+## I. Sync — captures join the engine
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -303,7 +303,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -324,7 +324,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

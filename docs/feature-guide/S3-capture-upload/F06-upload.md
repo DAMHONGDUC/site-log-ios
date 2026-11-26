@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S3](README.md) · 36h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,41 +11,41 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — begin and complete](#1-contract--begin-and-complete)
-4. [2. Domain — UploadKit API and job types](#2-domain--uploadkit-api-and-job-types)
-5. [3. Fake data — upload store in memory](#3-fake-data--upload-store-in-memory)
-6. [4. View models — wire the Sync tab](#4-view-models--wire-the-sync-tab)
-7. [5. Local — upload store on SwiftData](#5-local--upload-store-on-swiftdata)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [7. Sync — background single PUT](#7-sync--background-single-put)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — begin and complete](#c-contract--begin-and-complete)
+4. [2. Domain — UploadKit API and job types](#d-domain--uploadkit-api-and-job-types)
+5. [3. Fake data — upload store in memory](#e-fake-data--upload-store-in-memory)
+6. [4. View models — wire the Sync tab](#f-view-models--wire-the-sync-tab)
+7. [5. Local — upload store on SwiftData](#g-local--upload-store-on-swiftdata)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [7. Sync — background single PUT](#i-sync--background-single-put)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** files under 5 MiB reach storage through a background `URLSession`, survive suspension, and get a server-confirmed hash. Large files and resume are F07.
 - **Demo — offline:** airplane mode → captures wait on the Sync tab with a plain reason; nothing is red.
 - **Demo — signed in:** network back → photos upload; kill the app mid-way → they still finish; the server's hash matches.
-- **Spec:** [04 Upload engine](../../feature-docs/02-upload-sync.md#04-upload-engine), [03-backend §7](../../feature-docs/03-backend.md#7-uploads)
+- **Spec:** [04 Upload engine](../../feature-docs/02-upload-sync.md#b-upload-engine), [03-backend §7](../../feature-docs/03-backend.md#g-uploads)
 - **Starts from:** F02 (`HTTPClient`, token) and F05 (hashed media files).
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs). Upload talks to its own endpoints, so step 7 swaps the transport, not a sync table.
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Upload talks to its own endpoints, so step 7 swaps the transport, not a sync table.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--begin-and-complete) | Contract | 1h | not start | `POST /uploads`, `POST /uploads/:id/complete` DTOs |
-| [2](#2-domain--uploadkit-api-and-job-types) | Domain | 1h | not start | UploadKit job, states, `UploadStore` protocol |
-| [3](#3-fake-data--upload-store-in-memory) | Fake data | 2h | not start | `UploadStoreImpl` in memory; real `UploadRepositoryImpl` |
-| [4](#4-view-models--wire-the-sync-tab) | View models | 6h | not start | Sync tab, today's files |
-| [5](#5-local--upload-store-on-swiftdata) | Local | 4h | not start | Upload store on SwiftData |
-| [6](#6-backend--in-site-log-be) | Backend | 8h | not start | site-log-be F06: begin, `complete`, abort, media URLs |
-| [7](#7-sync--background-single-put) | Sync | 14h | not start | Background session, state machine, backoff |
+| [1](#c-contract--begin-and-complete) | Contract | 1h | not start | `POST /uploads`, `POST /uploads/:id/complete` DTOs |
+| [2](#d-domain--uploadkit-api-and-job-types) | Domain | 1h | not start | UploadKit job, states, `UploadStore` protocol |
+| [3](#e-fake-data--upload-store-in-memory) | Fake data | 2h | not start | `UploadStoreImpl` in memory; real `UploadRepositoryImpl` |
+| [4](#f-view-models--wire-the-sync-tab) | View models | 6h | not start | Sync tab, today's files |
+| [5](#g-local--upload-store-on-swiftdata) | Local | 4h | not start | Upload store on SwiftData |
+| [6](#h-backend--in-site-log-be) | Backend | 8h | not start | site-log-be F06: begin, `complete`, abort, media URLs |
+| [7](#i-sync--background-single-put) | Sync | 14h | not start | Background session, state machine, backoff |
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -79,11 +79,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — begin and complete
+## C. Contract — begin and complete
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -113,16 +113,16 @@ sequenceDiagram
 
 </dd></dl>
 
-## 2. Domain — UploadKit API and job types
+## D. Domain — UploadKit API and job types
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** UploadKit's public API — a job record, its states, the store protocol — in PlatformKit, knowing nothing about SiteLog.
-- **Spec:** [04.1](../../feature-docs/02-upload-sync.md#041-boundary)
+- **Spec:** [04.1](../../feature-docs/02-upload-sync.md#i-boundary)
 
 | Action | File | Holds |
 |---|---|---|
@@ -142,11 +142,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — upload store in memory
+## E. Fake data — upload store in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -170,11 +170,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — wire the Sync tab
+## F. View models — wire the Sync tab
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -197,11 +197,11 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — upload store on SwiftData
+## G. Local — upload store on SwiftData
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -222,17 +222,17 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** files go straight to S3 with presigned URLs; `complete` returns a verification code and can be retried safely.
 - **Built in:** [F06 Upload](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S3-capture-upload/F06-upload.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§7 Uploads](../../feature-docs/03-backend.md#7-uploads).
+- **API this feature uses:** [§7 Uploads](../../feature-docs/03-backend.md#g-uploads).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -260,16 +260,16 @@ sequenceDiagram
 
 </dd></dl>
 
-## 7. Sync — background single PUT
+## I. Sync — background single PUT
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the coordinator's transport becomes a background `URLSession`; a pure state machine decides every retry. Split into tasks: session · state machine · backoff.
-- **Spec:** [04.3](../../feature-docs/02-upload-sync.md#043-ios-background-constraints), [04.4](../../feature-docs/02-upload-sync.md#044-state-machine)
+- **Spec:** [04.3](../../feature-docs/02-upload-sync.md#iii-ios-background-constraints), [04.4](../../feature-docs/02-upload-sync.md#iv-state-machine)
 
 | Action | File | Holds |
 |---|---|---|
@@ -295,7 +295,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -307,7 +307,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -321,7 +321,7 @@ stateDiagram-v2
 
 **6. Backend**
 
-- In site-log-be: `test/uploads.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S3-capture-upload/F06-upload.md#tests))
+- In site-log-be: `test/uploads.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S3-capture-upload/F06-upload.md#h-tests))
 
 **7. Sync**
 
@@ -331,7 +331,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
