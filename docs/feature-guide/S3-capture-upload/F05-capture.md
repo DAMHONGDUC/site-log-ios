@@ -258,7 +258,7 @@ flowchart LR
 
 - **Goal:** capture rows sync; evidence fields can never change on the server.
 - **Built in:** [F05 Captures](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S3-capture-upload/F05-captures.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
+- **API this feature uses:** [§F.III Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |

@@ -228,7 +228,7 @@ flowchart LR
 
 - **Goal:** the markup layer of a photo syncs as JSON.
 - **Built in:** [F09 Annotations](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F09-annotations.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
+- **API this feature uses:** [§F.III Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |

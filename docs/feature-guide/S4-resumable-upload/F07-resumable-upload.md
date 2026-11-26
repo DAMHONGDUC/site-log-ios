@@ -32,7 +32,7 @@
 - **Goal:** files from 5 MiB upload in 8 MiB parts and resume part by part after a kill, an expired URL or airplane mode; the first TestFlight build ships.
 - **Demo — offline:** 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on cellular sends zero bytes.
 - **Demo — signed in:** 200 files / 2 GB finish with a kill in the middle; TestFlight installs on a real device.
-- **Spec:** [04.2](../../feature-docs/02-upload-sync.md#ii-protocol), [04.5](../../feature-docs/02-upload-sync.md#v-policy), [03-backend §7](../../feature-docs/03-backend.md#g-uploads), [17 CI/CD](../../feature-docs/05-platform.md#e-cicd-and-testflight)
+- **Spec:** [04.2](../../feature-docs/02-upload-sync.md#ii-protocol), [04.5](../../feature-docs/02-upload-sync.md#v-policy), [03-backend §G](../../feature-docs/03-backend.md#g-uploads), [17 CI/CD](../../feature-docs/05-platform.md#e-cicd-and-testflight)
 - **Starts from:** F06. Domain, fake data, view models and the store are already built, so this feature starts at the contract and goes straight to the backend and transport.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown.
 
@@ -118,7 +118,7 @@ sequenceDiagram
 
 - **Goal:** files from 5 MiB upload in 8 MiB parts that survive a kill; expired part URLs are refreshed.
 - **Built in:** [F07 Multipart](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S4-resumable-upload/F07-multipart.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§7.2 Begin](../../feature-docs/03-backend.md#ii-begin-and-put) · [§7.3 Complete](../../feature-docs/03-backend.md#iii-complete) · [§7.4 Refresh, abort](../../feature-docs/03-backend.md#iv-refresh-abort-media).
+- **API this feature uses:** [§G.II Begin](../../feature-docs/03-backend.md#ii-begin-and-put) · [§G.III Complete](../../feature-docs/03-backend.md#iii-complete) · [§G.IV Refresh, abort](../../feature-docs/03-backend.md#iv-refresh-abort-media).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |

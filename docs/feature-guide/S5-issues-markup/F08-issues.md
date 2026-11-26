@@ -272,7 +272,7 @@ flowchart LR
 
 - **Goal:** issues, their photos and phrases sync; pins are all-or-nothing.
 - **Built in:** [F08 Issues](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F08-issues.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
+- **API this feature uses:** [§F.III Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
