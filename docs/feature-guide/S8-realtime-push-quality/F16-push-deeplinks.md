@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 14h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,42 +11,42 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — push payload and device token](#1-contract--push-payload-and-device-token)
-4. [2. Domain — deep link parser](#2-domain--deep-link-parser)
-5. [3. Fake data — token data source in memory](#3-fake-data--token-data-source-in-memory)
-6. [4. View models — permission and settings](#4-view-models--permission-and-settings)
-7. [5. Local — push registration and routing](#5-local--push-registration-and-routing)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [7. Sync — token to the backend](#7-sync--token-to-the-backend)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — push payload and device token](#c-contract--push-payload-and-device-token)
+4. [2. Domain — deep link parser](#d-domain--deep-link-parser)
+5. [3. Fake data — token data source in memory](#e-fake-data--token-data-source-in-memory)
+6. [4. View models — permission and settings](#f-view-models--permission-and-settings)
+7. [5. Local — push registration and routing](#g-local--push-registration-and-routing)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [7. Sync — token to the backend](#i-sync--token-to-the-backend)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** a push carries only a destination; `sitelog://<route>/<id>` is parsed once and routed, even after a cold launch; the app works fully with push denied.
 - **Demo — offline:** `xcrun simctl openurl booted sitelog://session/42` opens the session; push denied changes nothing else.
 - **Demo — signed in:** a verified upload sends a push through Firebase Cloud Messaging; tapping it opens the session.
-- **Why FCM:** [D21](../../feature-docs/00-overview.md#d21--firebase-cloud-messaging-for-push).
-- **Spec:** [18 Push and deep links](../../feature-docs/05-platform.md#18-push-notifications-and-deep-links)
+- **Why FCM:** [D21](../../feature-docs/00-overview.md#xxi-d21--firebase-cloud-messaging-for-push).
+- **Spec:** [18 Push and deep links](../../feature-docs/05-platform.md#f-push-notifications-and-deep-links)
 - **Starts from:** F15 (worker events) and the skeleton `Notifications/`, `DeepLinks/`.
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs).
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--push-payload-and-device-token) | Contract | 1h | not start | Payload with `deepLink`; `POST /devices` with the FCM token |
-| [2](#2-domain--deep-link-parser) | Domain | 1h | not start | Pure `DeepLink` parser |
-| [3](#3-fake-data--token-data-source-in-memory) | Fake data | 1h | not start | Real `PushRepositoryImpl` over an in-memory token data source |
-| [4](#4-view-models--permission-and-settings) | View models | 2h | not start | Permission moment (N1, N2), Notifications screen (N4) |
-| [5](#5-local--push-registration-and-routing) | Local | 4h | not start | Push capability, `FirebaseMessaging` token, URL scheme, router |
-| [6](#6-backend--in-site-log-be) | Backend | 3h | not start | site-log-be F16: `POST /devices`, FCM send |
-| [7](#7-sync--token-to-the-backend) | Sync | 2h | not start | Token registered through `HTTPClient` |
+| [1](#c-contract--push-payload-and-device-token) | Contract | 1h | not start | Payload with `deepLink`; `POST /devices` with the FCM token |
+| [2](#d-domain--deep-link-parser) | Domain | 1h | not start | Pure `DeepLink` parser |
+| [3](#e-fake-data--token-data-source-in-memory) | Fake data | 1h | not start | Real `PushRepositoryImpl` over an in-memory token data source |
+| [4](#f-view-models--permission-and-settings) | View models | 2h | not start | Permission moment (N1, N2), Notifications screen (N4) |
+| [5](#g-local--push-registration-and-routing) | Local | 4h | not start | Push capability, `FirebaseMessaging` token, URL scheme, router |
+| [6](#h-backend--in-site-log-be) | Backend | 3h | not start | site-log-be F16: `POST /devices`, FCM send |
+| [7](#i-sync--token-to-the-backend) | Sync | 2h | not start | Token registered through `HTTPClient` |
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -78,11 +78,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — push payload and device token
+## C. Contract — push payload and device token
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -105,11 +105,11 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Domain — deep link parser
+## D. Domain — deep link parser
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -132,11 +132,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — token data source in memory
+## E. Fake data — token data source in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -158,11 +158,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — permission and settings
+## F. View models — permission and settings
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -184,11 +184,11 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — push registration and routing
+## G. Local — push registration and routing
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -220,17 +220,17 @@ sequenceDiagram
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the app registers its FCM token; the server pushes through FCM once when a session is fully verified.
 - **Built in:** [F16 Push](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F16-push.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§10 Push registration](../../feature-docs/03-backend.md#10-push-registration).
+- **API this feature uses:** [§10 Push registration](../../feature-docs/03-backend.md#j-push-registration).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -255,11 +255,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 7. Sync — token to the backend
+## I. Sync — token to the backend
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -281,7 +281,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -302,7 +302,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

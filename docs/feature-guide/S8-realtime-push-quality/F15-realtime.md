@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 21h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,39 +11,39 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — WebSocket messages](#1-contract--websocket-messages)
-4. [2. Domain — upload events](#2-domain--upload-events)
-5. [3. Fake data — events on a timer](#3-fake-data--events-on-a-timer)
-6. [4. View models — live state on the Sync tab](#4-view-models--live-state-on-the-sync-tab)
-7. [5. Backend — in site-log-be](#5-backend--in-site-log-be)
-8. [6. Sync — WebSocket client](#6-sync--websocket-client)
-9. [Tests (after the feature works)](#tests-after-the-feature-works)
-10. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — WebSocket messages](#c-contract--websocket-messages)
+4. [2. Domain — upload events](#d-domain--upload-events)
+5. [3. Fake data — events on a timer](#e-fake-data--events-on-a-timer)
+6. [4. View models — live state on the Sync tab](#f-view-models--live-state-on-the-sync-tab)
+7. [5. Backend — in site-log-be](#g-backend--in-site-log-be)
+8. [6. Sync — WebSocket client](#h-sync--websocket-client)
+9. [Tests (after the feature works)](#i-tests-after-the-feature-works)
+10. [Feature done](#j-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** an observation-only channel tells the app what the server has confirmed; a worker re-reads every object and flips it to `verified` or `mismatch`.
 - **Demo — offline:** no channel: the Sync tab is only slower, never red.
 - **Demo — signed in:** uploads turn “verified” as events arrive; a tampered object shows as a mismatch; `/verify` shows the new state.
-- **Spec:** [10 Realtime channel](../../feature-docs/02-upload-sync.md#10-realtime-progress-channel), [03-backend §9](../../feature-docs/03-backend.md#9-realtime-channel)
+- **Spec:** [10 Realtime channel](../../feature-docs/02-upload-sync.md#d-realtime-progress-channel), [03-backend §9](../../feature-docs/03-backend.md#i-realtime-channel)
 - **Starts from:** F06–F07 (upload store) and F10 (`/verify`).
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs). Local is `—`: events only move existing upload jobs forward.
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Local is `—`: events only move existing upload jobs forward.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--websocket-messages) | Contract | 1h | not start | `auth`, `subscribe`, `ping` / `snapshot`, `jobCompleted`, `jobFailed`, `pong` |
-| [2](#2-domain--upload-events) | Domain | 1h | not start | `UploadEvent`, `RealtimeRepository` |
-| [3](#3-fake-data--events-on-a-timer) | Fake data | 1h | not start | Real `RealtimeRepositoryImpl` over a timer data source |
-| [4](#4-view-models--live-state-on-the-sync-tab) | View models | 2h | not start | Live state on U1 |
-| [5](#5-backend--in-site-log-be) | Backend | 8h | not start | site-log-be F15: `/ws`, verify worker, abandoned uploads |
-| [6](#6-sync--websocket-client) | Sync | 8h | not start | `URLSessionWebSocketTask` inside the data source |
+| [1](#c-contract--websocket-messages) | Contract | 1h | not start | `auth`, `subscribe`, `ping` / `snapshot`, `jobCompleted`, `jobFailed`, `pong` |
+| [2](#d-domain--upload-events) | Domain | 1h | not start | `UploadEvent`, `RealtimeRepository` |
+| [3](#e-fake-data--events-on-a-timer) | Fake data | 1h | not start | Real `RealtimeRepositoryImpl` over a timer data source |
+| [4](#f-view-models--live-state-on-the-sync-tab) | View models | 2h | not start | Live state on U1 |
+| [5](#g-backend--in-site-log-be) | Backend | 8h | not start | site-log-be F15: `/ws`, verify worker, abandoned uploads |
+| [6](#h-sync--websocket-client) | Sync | 8h | not start | `URLSessionWebSocketTask` inside the data source |
 | — | Local | — | — | Events update the F06 upload store |
 
 ```mermaid
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -75,11 +75,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — WebSocket messages
+## C. Contract — WebSocket messages
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -108,11 +108,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 2. Domain — upload events
+## D. Domain — upload events
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -136,11 +136,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — events on a timer
+## E. Fake data — events on a timer
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -162,16 +162,16 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — live state on the Sync tab
+## F. View models — live state on the Sync tab
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** U1 shows server-confirmed state as events arrive.
-- **Spec:** [09.1](../../feature-docs/05-platform.md#091-upload-status-screen)
+- **Spec:** [09.1](../../feature-docs/05-platform.md#i-upload-status-screen)
 
 | Action | Skeleton folder | View model work |
 |---|---|---|
@@ -188,17 +188,17 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Backend — in site-log-be
+## G. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the server pushes upload state; a worker proves every stored file's hash.
 - **Built in:** [F15 Realtime](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F15-realtime.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§9 Realtime channel](../../feature-docs/03-backend.md#9-realtime-channel).
+- **API this feature uses:** [§9 Realtime channel](../../feature-docs/03-backend.md#i-realtime-channel).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -221,11 +221,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 6. Sync — WebSocket client
+## H. Sync — WebSocket client
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -252,7 +252,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-## Tests (after the feature works)
+## I. Tests (after the feature works)
 
 <dl><dd>
 
@@ -268,7 +268,7 @@ stateDiagram-v2
 
 **5. Backend**
 
-- In site-log-be: `test/ws.test.ts`, `test/worker.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F15-realtime.md#tests))
+- In site-log-be: `test/ws.test.ts`, `test/worker.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F15-realtime.md#f-tests))
 
 **6. Sync**
 
@@ -278,7 +278,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-## Feature done
+## J. Feature done
 
 <dl><dd>
 
