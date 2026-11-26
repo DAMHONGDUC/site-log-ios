@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S7](README.md) · 17h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,37 +11,37 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Domain — diagnostics snapshot](#1-domain--diagnostics-snapshot)
-4. [2. Fake data — fixed values in the data source](#2-fake-data--fixed-values-in-the-data-source)
-5. [3. View models — diagnostics and cleanup](#3-view-models--diagnostics-and-cleanup)
-6. [4. Local — storage, bundle, Crashlytics](#4-local--storage-bundle-crashlytics)
-7. [5. Release — Instruments pass and TestFlight #2](#5-release--instruments-pass-and-testflight-2)
-8. [Tests (after the feature works)](#tests-after-the-feature-works)
-9. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Domain — diagnostics snapshot](#c-domain--diagnostics-snapshot)
+4. [2. Fake data — fixed values in the data source](#d-fake-data--fixed-values-in-the-data-source)
+5. [3. View models — diagnostics and cleanup](#e-view-models--diagnostics-and-cleanup)
+6. [4. Local — storage, bundle, Crashlytics](#f-local--storage-bundle-crashlytics)
+7. [5. Release — Instruments pass and TestFlight #2](#g-release--instruments-pass-and-testflight-2)
+8. [Tests (after the feature works)](#h-tests-after-the-feature-works)
+9. [Feature done](#i-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** integrity checks, synced-only cleanup, a redacted diagnostic bundle, crash reports; second TestFlight build.
 - **Demo — offline:** U3 says “All 1,284 photos check out”, shows storage, exports a redacted bundle; cleanup frees only synced files.
 - **Demo — signed in:** a test non-fatal shows in the Crashlytics console; TestFlight #2 installs.
-- **Spec:** [09 Diagnostics](../../feature-docs/05-platform.md#09-diagnostics-and-observability), [19 Instruments](../../feature-docs/05-platform.md#19-performance-profiling-with-instruments)
+- **Spec:** [09 Diagnostics](../../feature-docs/05-platform.md#c-diagnostics-and-observability), [19 Instruments](../../feature-docs/05-platform.md#g-performance-profiling-with-instruments)
 - **Starts from:** F05–F07 (media files, upload states) and the skeleton `Diagnostics/`, `Settings/StorageCleanup/`.
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs). Device only: Contract, Backend and Sync are `—`.
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Device only: Contract, Backend and Sync are `—`.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-domain--diagnostics-snapshot) | Domain | 1h | not start | Integrity result, storage breakdown, device flags |
-| [2](#2-fake-data--fixed-values-in-the-data-source) | Fake data | 1h | not start | Real `DiagnosticsRepositoryImpl` over fixed values |
-| [3](#3-view-models--diagnostics-and-cleanup) | View models | 2h | not start | U3, storage cleanup |
-| [4](#4-local--storage-bundle-crashlytics) | Local | 8h | not start | Real checks, cleanup, bundle, Crashlytics |
-| [5](#5-release--instruments-pass-and-testflight-2) | Release | 5h | not start | Instruments scenarios, `v*` tag |
+| [1](#c-domain--diagnostics-snapshot) | Domain | 1h | not start | Integrity result, storage breakdown, device flags |
+| [2](#d-fake-data--fixed-values-in-the-data-source) | Fake data | 1h | not start | Real `DiagnosticsRepositoryImpl` over fixed values |
+| [3](#e-view-models--diagnostics-and-cleanup) | View models | 2h | not start | U3, storage cleanup |
+| [4](#f-local--storage-bundle-crashlytics) | Local | 8h | not start | Real checks, cleanup, bundle, Crashlytics |
+| [5](#g-release--instruments-pass-and-testflight-2) | Release | 5h | not start | Instruments scenarios, `v*` tag |
 | — | Contract · Backend · Sync | — | — | Device only |
 
 ```mermaid
@@ -53,7 +53,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -70,11 +70,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Domain — diagnostics snapshot
+## C. Domain — diagnostics snapshot
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -96,11 +96,11 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Fake data — fixed values in the data source
+## D. Fake data — fixed values in the data source
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -122,11 +122,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. View models — diagnostics and cleanup
+## E. View models — diagnostics and cleanup
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -149,16 +149,16 @@ flowchart LR
 
 </dd></dl>
 
-## 4. Local — storage, bundle, Crashlytics
+## F. Local — storage, bundle, Crashlytics
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the data source `Impl` keeps its type; inside it hashes files and measures storage. Crashlytics starts first at launch. Split into tasks: storage · bundle · Crashlytics.
-- **Spec:** [09.2–09.3](../../feature-docs/05-platform.md#092-integrity-checks-and-cleanup), [09.4](../../feature-docs/05-platform.md#094-app-wide-logging)
+- **Spec:** [09.2–09.3](../../feature-docs/05-platform.md#ii-integrity-checks-and-cleanup), [09.4](../../feature-docs/05-platform.md#iv-app-wide-logging)
 
 | Action | File | Holds |
 |---|---|---|
@@ -179,11 +179,11 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Release — Instruments pass and TestFlight #2
+## G. Release — Instruments pass and TestFlight #2
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -191,7 +191,7 @@ flowchart LR
 
 | Action | File | Holds |
 |---|---|---|
-| — | Release build on device | Instruments scenarios 1–5 from [05 §19](../../feature-docs/05-platform.md#19-performance-profiling-with-instruments) |
+| — | Release build on device | Instruments scenarios 1–5 from [05 §19](../../feature-docs/05-platform.md#g-performance-profiling-with-instruments) |
 | <b class="tag-edit">Edit</b> | git tag | `v0.x.0` runs `testflight.yml` |
 
 ```mermaid
@@ -207,7 +207,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## H. Tests (after the feature works)
 
 <dl><dd>
 
@@ -221,7 +221,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## I. Feature done
 
 <dl><dd>
 

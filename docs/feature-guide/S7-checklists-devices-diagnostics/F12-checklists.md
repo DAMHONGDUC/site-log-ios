@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S7](README.md) · 14h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,41 +11,41 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — checklist rows](#1-contract--checklist-rows)
-4. [2. Domain — checklist types](#2-domain--checklist-types)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — wire the Checklists screens](#4-view-models--wire-the-checklists-screens)
-7. [5. Local — templates and results](#5-local--templates-and-results)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [7. Sync — checklists join the engine](#7-sync--checklists-join-the-engine)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — checklist rows](#c-contract--checklist-rows)
+4. [2. Domain — checklist types](#d-domain--checklist-types)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — wire the Checklists screens](#f-view-models--wire-the-checklists-screens)
+7. [5. Local — templates and results](#g-local--templates-and-results)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [7. Sync — checklists join the engine](#i-sync--checklists-join-the-engine)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** pick a template, answer one tap per item, and every Fail opens one prefilled issue.
 - **Demo — offline:** “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence.
 - **Demo — signed in:** the run and its results appear on the second device.
-- **Spec:** [13 Checklist templates](../../feature-docs/01-field-work.md#13-checklist-templates)
+- **Spec:** [13 Checklist templates](../../feature-docs/01-field-work.md#h-checklist-templates)
 - **Starts from:** F08 (issues) and the skeleton `Presentation/Checklists/`.
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs).
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--checklist-rows) | Contract | 1h | not start | Template, item, run, result DTOs |
-| [2](#2-domain--checklist-types) | Domain | 1h | not start | Types; answer use case (Fail → issue) |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `ChecklistRepositoryImpl` over in-memory data sources |
-| [4](#4-view-models--wire-the-checklists-screens) | View models | 4h | not start | Picker, run, done |
-| [5](#5-local--templates-and-results) | Local | 4h | not start | Built-ins seeded on SwiftData; results |
-| [6](#6-backend--in-site-log-be) | Backend | 2h | not start | site-log-be F12: `0009_checklists.sql` |
-| [7](#7-sync--checklists-join-the-engine) | Sync | 1h | not start | Four tables syncable |
+| [1](#c-contract--checklist-rows) | Contract | 1h | not start | Template, item, run, result DTOs |
+| [2](#d-domain--checklist-types) | Domain | 1h | not start | Types; answer use case (Fail → issue) |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `ChecklistRepositoryImpl` over in-memory data sources |
+| [4](#f-view-models--wire-the-checklists-screens) | View models | 4h | not start | Picker, run, done |
+| [5](#g-local--templates-and-results) | Local | 4h | not start | Built-ins seeded on SwiftData; results |
+| [6](#h-backend--in-site-log-be) | Backend | 2h | not start | site-log-be F12: `0009_checklists.sql` |
+| [7](#i-sync--checklists-join-the-engine) | Sync | 1h | not start | Four tables syncable |
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -73,11 +73,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — checklist rows
+## C. Contract — checklist rows
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -102,11 +102,11 @@ erDiagram
 
 </dd></dl>
 
-## 2. Domain — checklist types
+## D. Domain — checklist types
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -130,11 +130,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -157,11 +157,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — wire the Checklists screens
+## F. View models — wire the Checklists screens
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -185,11 +185,11 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — templates and results
+## G. Local — templates and results
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -212,17 +212,17 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** templates, runs and answers sync; one live answer per item.
 - **Built in:** [F12 Checklists](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S7-checklists/F12-checklists.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#63-synced-tables).
+- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -243,11 +243,11 @@ erDiagram
 
 </dd></dl>
 
-## 7. Sync — checklists join the engine
+## I. Sync — checklists join the engine
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -268,7 +268,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -282,7 +282,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
