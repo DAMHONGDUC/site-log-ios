@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 35h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,39 +11,39 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — project, session, location shapes](#1-contract--project-session-location-shapes)
-4. [2. Domain — sync-ready entities, protocols, use cases](#2-domain--sync-ready-entities-protocols-use-cases)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — wire the Projects screens](#4-view-models--wire-the-projects-screens)
-7. [5. Local — SwiftData](#5-local--swiftdata)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [Tests (after the feature works)](#tests-after-the-feature-works)
-10. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — project, session, location shapes](#c-contract--project-session-location-shapes)
+4. [2. Domain — sync-ready entities, protocols, use cases](#d-domain--sync-ready-entities-protocols-use-cases)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — wire the Projects screens](#f-view-models--wire-the-projects-screens)
+7. [5. Local — SwiftData](#g-local--swiftdata)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [Tests (after the feature works)](#i-tests-after-the-feature-works)
+10. [Feature done](#j-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** projects, sessions and locations end to end on the device, with every field the sync engine (F04) needs.
 - **Demo — offline:** project → 80 generated locations → walkthrough, all in airplane mode and kept after relaunch.
 - **Demo — signed in:** the same flow; the backend has the tables. Data starts moving between devices in F04.
-- **Spec:** [01](../../feature-docs/01-field-work.md#01-projects-sessions-locations), [00 §3 Data model](../../feature-docs/00-overview.md#3-data-model), [03-backend §6.3](../../feature-docs/03-backend.md#63-synced-tables)
+- **Spec:** [01](../../feature-docs/01-field-work.md#b-projects-sessions-locations), [00 §3 Data model](../../feature-docs/00-overview.md#d-data-model), [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables)
 - **Starts from:** the skeleton screens (~30% of Figma) that read `App/Fakes/FakeData.swift`.
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs). Sync is done in F04: these are its first tables.
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Sync is done in F04: these are its first tables.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--project-session-location-shapes) | Contract | 1h | not start | DTOs and table columns |
-| [2](#2-domain--sync-ready-entities-protocols-use-cases) | Domain | 4h | not start | Sync-ready entities, protocols, use cases |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 2h | not start | Real repositories over in-memory data sources |
-| [4](#4-view-models--wire-the-projects-screens) | View models | 10h | not start | Wire the Projects screens |
-| [5](#5-local--swiftdata) | Local | 15h | not start | SwiftData models, data sources, schema versioning |
-| [6](#6-backend--in-site-log-be) | Backend | 3h | not start | site-log-be F03: `0001_projects.sql` |
+| [1](#c-contract--project-session-location-shapes) | Contract | 1h | not start | DTOs and table columns |
+| [2](#d-domain--sync-ready-entities-protocols-use-cases) | Domain | 4h | not start | Sync-ready entities, protocols, use cases |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 2h | not start | Real repositories over in-memory data sources |
+| [4](#f-view-models--wire-the-projects-screens) | View models | 10h | not start | Wire the Projects screens |
+| [5](#g-local--swiftdata) | Local | 15h | not start | SwiftData models, data sources, schema versioning |
+| [6](#h-backend--in-site-log-be) | Backend | 3h | not start | site-log-be F03: `0001_projects.sql` |
 | — | Sync | — | — | Done in F04 |
 
 ```mermaid
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -76,11 +76,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — project, session, location shapes
+## C. Contract — project, session, location shapes
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -104,11 +104,11 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Domain — sync-ready entities, protocols, use cases
+## D. Domain — sync-ready entities, protocols, use cases
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -132,7 +132,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -144,11 +144,11 @@ stateDiagram-v2
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -171,7 +171,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -183,11 +183,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — wire the Projects screens
+## F. View models — wire the Projects screens
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -218,12 +218,12 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
 1. `<Screen>ViewModel.swift` next to the view: `@MainActor @Observable`, use cases through `init`; the view builds it with `Container.shared.<useCase>()`.
-2. Pushes go through `coordinator.push(ProjectsRoute…)` ([D19](../../feature-docs/00-overview.md#d19--feature-routes-and-a-coordinator-per-stack)).
+2. Pushes go through `coordinator.push(ProjectsRoute…)` ([D19](../../feature-docs/00-overview.md#xix-d19--feature-routes-and-a-coordinator-per-stack)).
 3. Replace `FakeData…` with view-model state; keep the layout (visual finish is F18).
 4. Loading, empty (`DSEmptyState`) and error states; previews for each.
 5. Delete this feature's `Fake*` types from `App/Fakes/FakeData.swift` once nothing uses them.
@@ -233,16 +233,16 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — SwiftData
+## G. Local — SwiftData
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types and methods; inside they read and write SwiftData. Repositories and screens do not change.
-- **Spec:** [00 §3.4](../../feature-docs/00-overview.md#34-schema-versioning)
+- **Spec:** [00 §3.4](../../feature-docs/00-overview.md#iv-schema-versioning)
 
 | Action | File | Holds |
 |---|---|---|
@@ -263,7 +263,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -275,22 +275,22 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the server tables for projects, locations and sessions exist before F04 syncs them.
 - **Built in:** [F03 Projects](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#63-synced-tables).
+- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
-| Tables `projects`, `locations`, `sessions` | DTOs in `DataLayer/Models/Remote/` with the same fields | Field names match [site-log-be 01-api §6.3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#63-synced-tables) |
+| Tables `projects`, `locations`, `sessions` | DTOs in `DataLayer/Models/Remote/` with the same fields | Field names match [site-log-be 01-api §6.3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables) |
 | Foreign keys include `uid`; codes unique per project while live | Ids made by the app (`UUID`) | Nothing to call yet: sync is F04 |
 
 ```mermaid
@@ -306,7 +306,7 @@ erDiagram
 
 </dd></dl>
 
-## Tests (after the feature works)
+## I. Tests (after the feature works)
 
 <dl><dd>
 
@@ -330,11 +330,11 @@ erDiagram
 
 **6. Backend**
 
-- In site-log-be: `test/projects.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md#tests))
+- In site-log-be: `test/projects.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md#d-tests))
 
 </dd></dl>
 
-## Feature done
+## J. Feature done
 
 <dl><dd>
 

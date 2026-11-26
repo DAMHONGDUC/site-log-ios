@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 21h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,39 +11,39 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — token and account](#1-contract--token-and-account)
-4. [2. Domain — auth types and use cases](#2-domain--auth-types-and-use-cases)
-5. [3. Fake data — auth data sources in memory](#3-fake-data--auth-data-sources-in-memory)
-6. [4. View models — sign in, account, sign out](#4-view-models--sign-in-account-sign-out)
-7. [5. Local — Firebase Auth inside the data source](#5-local--firebase-auth-inside-the-data-source)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [Tests (after the feature works)](#tests-after-the-feature-works)
-10. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — token and account](#c-contract--token-and-account)
+4. [2. Domain — auth types and use cases](#d-domain--auth-types-and-use-cases)
+5. [3. Fake data — auth data sources in memory](#e-fake-data--auth-data-sources-in-memory)
+6. [4. View models — sign in, account, sign out](#f-view-models--sign-in-account-sign-out)
+7. [5. Local — Firebase Auth inside the data source](#g-local--firebase-auth-inside-the-data-source)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [Tests (after the feature works)](#i-tests-after-the-feature-works)
+10. [Feature done](#j-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** Sign in with Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.
 - **Demo — offline:** Continue offline still works; Settings › Account offers sign-in.
 - **Demo — signed in:** A2 → Sign in with Apple → tabs; relaunch in airplane mode goes straight in; a call without a token gets `401`.
-- **Spec:** [08.1 Offline-first and auth](../../feature-docs/02-upload-sync.md#081-offline-first-and-auth), [03-backend §5 Auth and account](../../feature-docs/03-backend.md#5-auth-and-account)
+- **Spec:** [08.1 Offline-first and auth](../../feature-docs/02-upload-sync.md#i-offline-first-and-auth), [03-backend §5 Auth and account](../../feature-docs/03-backend.md#e-auth-and-account)
 - **Starts from:** F01 (`SignInViewModel` with logging stubs) and the skeleton `Settings/Account/`.
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs). Sync is `—`: auth has no synced table.
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Sync is `—`: auth has no synced table.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--token-and-account) | Contract | 1h | not start | Bearer token, `DELETE /account` response |
-| [2](#2-domain--auth-types-and-use-cases) | Domain | 1h | not start | `AuthUser`, `AuthError`, `AuthRepository`, use cases |
-| [3](#3-fake-data--auth-data-sources-in-memory) | Fake data | 1h | not start | Real `AuthRepositoryImpl` over in-memory data sources |
-| [4](#4-view-models--sign-in-account-sign-out) | View models | 4h | not start | A2 sign-in, Account, sign out, delete account |
-| [5](#5-local--firebase-auth-inside-the-data-source) | Local | 10h | not start | Firebase Auth, `HTTPClient` with token and 401 refresh |
-| [6](#6-backend--in-site-log-be) | Backend | 4h | not start | site-log-be F02: `requireUser`, `DELETE /account` |
+| [1](#c-contract--token-and-account) | Contract | 1h | not start | Bearer token, `DELETE /account` response |
+| [2](#d-domain--auth-types-and-use-cases) | Domain | 1h | not start | `AuthUser`, `AuthError`, `AuthRepository`, use cases |
+| [3](#e-fake-data--auth-data-sources-in-memory) | Fake data | 1h | not start | Real `AuthRepositoryImpl` over in-memory data sources |
+| [4](#f-view-models--sign-in-account-sign-out) | View models | 4h | not start | A2 sign-in, Account, sign out, delete account |
+| [5](#g-local--firebase-auth-inside-the-data-source) | Local | 10h | not start | Firebase Auth, `HTTPClient` with token and 401 refresh |
+| [6](#h-backend--in-site-log-be) | Backend | 4h | not start | site-log-be F02: `requireUser`, `DELETE /account` |
 | — | Sync | — | — | No synced table |
 
 ```mermaid
@@ -59,7 +59,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -82,11 +82,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — token and account
+## C. Contract — token and account
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -110,17 +110,17 @@ sequenceDiagram
     BE-->>App: 200 or 401
 ```
 
-- **Check:** both shapes are written down before step 3; the error body matches the [error contract](../../feature-docs/03-backend.md#3-errors-and-retries).
+- **Check:** both shapes are written down before step 3; the error body matches the [error contract](../../feature-docs/03-backend.md#c-errors-and-retries).
 
 </dd></dl>
 
 </dd></dl>
 
-## 2. Domain — auth types and use cases
+## D. Domain — auth types and use cases
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -144,11 +144,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — auth data sources in memory
+## E. Fake data — auth data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -173,7 +173,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -184,11 +184,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — sign in, account, sign out
+## F. View models — sign in, account, sign out
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -210,22 +210,22 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
 1. Errors show as plain sentences from `AuthError`; cancel shows nothing.
-2. Delete account uses the full-form alert from [F00](../S0-foundation-access/F00-foundation.md#full-form-alert).
+2. Delete account uses the full-form alert from [F00](../S0-foundation-access/F00-foundation.md#i-full-form-alert).
 
 </dd></dl>
 
 </dd></dl>
 
-## 5. Local — Firebase Auth inside the data source
+## G. Local — Firebase Auth inside the data source
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -252,7 +252,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -264,17 +264,17 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** every call carries a fresh ID token; the backend answers `401` without one and can delete the whole account.
 - **Built in:** [F02 Auth](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§2 Calling](../../feature-docs/03-backend.md#2-calling-the-api) · [§3 Errors](../../feature-docs/03-backend.md#3-errors-and-retries) · [§5 Auth and account](../../feature-docs/03-backend.md#5-auth-and-account).
+- **API this feature uses:** [§2 Calling](../../feature-docs/03-backend.md#b-calling-the-api) · [§3 Errors](../../feature-docs/03-backend.md#c-errors-and-retries) · [§5 Auth and account](../../feature-docs/03-backend.md#e-auth-and-account).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -302,7 +302,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## Tests (after the feature works)
+## I. Tests (after the feature works)
 
 <dl><dd>
 
@@ -317,11 +317,11 @@ sequenceDiagram
 
 **6. Backend**
 
-- In site-log-be: `test/auth.test.ts`, `test/account.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md#tests))
+- In site-log-be: `test/auth.test.ts`, `test/account.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md#f-tests))
 
 </dd></dl>
 
-## Feature done
+## J. Feature done
 
 <dl><dd>
 
