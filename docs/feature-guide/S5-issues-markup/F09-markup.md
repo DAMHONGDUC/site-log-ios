@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S5](README.md) · 22h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,41 +11,41 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — annotation row](#1-contract--annotation-row)
-4. [2. Domain — annotation types](#2-domain--annotation-types)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — wire markup and stamp](#4-view-models--wire-markup-and-stamp)
-7. [5. Local — vector rendering](#5-local--vector-rendering)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [7. Sync — annotations and trusted time](#7-sync--annotations-and-trusted-time)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — annotation row](#c-contract--annotation-row)
+4. [2. Domain — annotation types](#d-domain--annotation-types)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — wire markup and stamp](#f-view-models--wire-markup-and-stamp)
+7. [5. Local — vector rendering](#g-local--vector-rendering)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [7. Sync — annotations and trusted time](#i-sync--annotations-and-trusted-time)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.
 - **Demo — offline:** mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence.
 - **Demo — signed in:** the markup appears on the second device; the stamp uses the server clock offset.
-- **Spec:** [12 Annotation and stamps](../../feature-docs/01-field-work.md#12-annotation-and-verifiable-stamps)
+- **Spec:** [12 Annotation and stamps](../../feature-docs/01-field-work.md#g-annotation-and-verifiable-stamps)
 - **Starts from:** F05 (captures) and the skeleton `Presentation/Annotation/`.
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs).
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--annotation-row) | Contract | 1h | not start | `AnnotationDTO` |
-| [2](#2-domain--annotation-types) | Domain | 1h | not start | `AnnotationShape`, `NormalizedPoint`, `TrustedTimestamp` |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `AnnotationRepositoryImpl` over in-memory data sources |
-| [4](#4-view-models--wire-markup-and-stamp) | View models | 4h | not start | Markup editor, stamp preview |
-| [5](#5-local--vector-rendering) | Local | 7h | not start | Layer rendering, stamped derivative |
-| [6](#6-backend--in-site-log-be) | Backend | 1h | not start | site-log-be F09: `0006_annotations.sql` |
-| [7](#7-sync--annotations-and-trusted-time) | Sync | 7h | not start | Annotations syncable; clock offset from the server |
+| [1](#c-contract--annotation-row) | Contract | 1h | not start | `AnnotationDTO` |
+| [2](#d-domain--annotation-types) | Domain | 1h | not start | `AnnotationShape`, `NormalizedPoint`, `TrustedTimestamp` |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `AnnotationRepositoryImpl` over in-memory data sources |
+| [4](#f-view-models--wire-markup-and-stamp) | View models | 4h | not start | Markup editor, stamp preview |
+| [5](#g-local--vector-rendering) | Local | 7h | not start | Layer rendering, stamped derivative |
+| [6](#h-backend--in-site-log-be) | Backend | 1h | not start | site-log-be F09: `0006_annotations.sql` |
+| [7](#i-sync--annotations-and-trusted-time) | Sync | 7h | not start | Annotations syncable; clock offset from the server |
 
 ```mermaid
 flowchart LR
@@ -57,7 +57,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -77,11 +77,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — annotation row
+## C. Contract — annotation row
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -104,11 +104,11 @@ erDiagram
 
 </dd></dl>
 
-## 2. Domain — annotation types
+## D. Domain — annotation types
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -131,11 +131,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -161,11 +161,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — wire markup and stamp
+## F. View models — wire markup and stamp
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -188,16 +188,16 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — vector rendering
+## G. Local — vector rendering
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** `ImageRenderLocalDataSourceImpl` keeps its type; inside it draws the layer and the stamp. `AnnotationLocalDataSourceImpl` moves to SwiftData. Split into tasks: layer · stamp.
-- **Spec:** [12.1](../../feature-docs/01-field-work.md#121-annotation-layer)
+- **Spec:** [12.1](../../feature-docs/01-field-work.md#i-annotation-layer)
 
 | Action | File | Holds |
 |---|---|---|
@@ -218,17 +218,17 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the markup layer of a photo syncs as JSON.
 - **Built in:** [F09 Annotations](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F09-annotations.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#63-synced-tables).
+- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -246,16 +246,16 @@ erDiagram
 
 </dd></dl>
 
-## 7. Sync — annotations and trusted time
+## I. Sync — annotations and trusted time
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** layers sync; `TrustedTimeRemoteDataSourceImpl` keeps its type and reads the clock offset from the backend's `Date` header.
-- **Spec:** [12.2, 12.4](../../feature-docs/01-field-work.md#124-trusted-time)
+- **Spec:** [12.2, 12.4](../../feature-docs/01-field-work.md#iv-trusted-time)
 
 | Action | File | Holds |
 |---|---|---|
@@ -274,7 +274,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -298,7 +298,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

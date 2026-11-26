@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S5](README.md) · 26h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,41 +11,41 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — issue rows](#1-contract--issue-rows)
-4. [2. Domain — issues, pairing, carry-over](#2-domain--issues-pairing-carry-over)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — wire the Issues screens](#4-view-models--wire-the-issues-screens)
-7. [5. Local — SwiftData and dictation](#5-local--swiftdata-and-dictation)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [7. Sync — issues join the engine](#7-sync--issues-join-the-engine)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — issue rows](#c-contract--issue-rows)
+4. [2. Domain — issues, pairing, carry-over](#d-domain--issues-pairing-carry-over)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — wire the Issues screens](#f-view-models--wire-the-issues-screens)
+7. [5. Local — SwiftData and dictation](#g-local--swiftdata-and-dictation)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [7. Sync — issues join the engine](#i-sync--issues-join-the-engine)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.
 - **Demo — offline:** issue logged by voice → re-checked next session → closed; the pair shows on the issue.
 - **Demo — signed in:** the issue and its pair appear on the second device.
-- **Spec:** [03](../../feature-docs/01-field-work.md#03-issues-and-before-after-pairing), [12.3 dictation](../../feature-docs/01-field-work.md#123-dictation-and-voice-notes)
+- **Spec:** [03](../../feature-docs/01-field-work.md#d-issues-and-before-after-pairing), [12.3 dictation](../../feature-docs/01-field-work.md#iii-dictation-and-voice-notes)
 - **Starts from:** F05 (captures) and the skeleton `Presentation/Issues/`.
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs).
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs).
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--issue-rows) | Contract | 1h | not start | `IssueDTO`, `IssueCaptureDTO`, `PhraseDTO` |
-| [2](#2-domain--issues-pairing-carry-over) | Domain | 3h | not start | Entities, pure pairing, close, carry-over |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 3h | not start | Real repositories over in-memory data sources |
-| [4](#4-view-models--wire-the-issues-screens) | View models | 7h | not start | Sheet, list, detail, verification camera, outcome |
-| [5](#5-local--swiftdata-and-dictation) | Local | 8h | not start | SwiftData, on-device speech |
-| [6](#6-backend--in-site-log-be) | Backend | 2h | not start | site-log-be F08: `0005_issues.sql` |
-| [7](#7-sync--issues-join-the-engine) | Sync | 2h | not start | Three tables syncable |
+| [1](#c-contract--issue-rows) | Contract | 1h | not start | `IssueDTO`, `IssueCaptureDTO`, `PhraseDTO` |
+| [2](#d-domain--issues-pairing-carry-over) | Domain | 3h | not start | Entities, pure pairing, close, carry-over |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 3h | not start | Real repositories over in-memory data sources |
+| [4](#f-view-models--wire-the-issues-screens) | View models | 7h | not start | Sheet, list, detail, verification camera, outcome |
+| [5](#g-local--swiftdata-and-dictation) | Local | 8h | not start | SwiftData, on-device speech |
+| [6](#h-backend--in-site-log-be) | Backend | 2h | not start | site-log-be F08: `0005_issues.sql` |
+| [7](#i-sync--issues-join-the-engine) | Sync | 2h | not start | Three tables syncable |
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -80,11 +80,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — issue rows
+## C. Contract — issue rows
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -109,11 +109,11 @@ erDiagram
 
 </dd></dl>
 
-## 2. Domain — issues, pairing, carry-over
+## D. Domain — issues, pairing, carry-over
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -137,7 +137,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -147,11 +147,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -175,7 +175,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -185,11 +185,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. View models — wire the Issues screens
+## F. View models — wire the Issues screens
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -212,7 +212,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -223,16 +223,16 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — SwiftData and dictation
+## G. Local — SwiftData and dictation
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types; inside, SwiftData and on-device speech. Split into tasks: storage · dictation.
-- **Spec:** [03.1–03.2](../../feature-docs/01-field-work.md#031-flows), [12.3](../../feature-docs/01-field-work.md#123-dictation-and-voice-notes)
+- **Spec:** [03.1–03.2](../../feature-docs/01-field-work.md#i-flows), [12.3](../../feature-docs/01-field-work.md#iii-dictation-and-voice-notes)
 
 | Action | File | Holds |
 |---|---|---|
@@ -251,7 +251,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -262,17 +262,17 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** issues, their photos and phrases sync; pins are all-or-nothing.
 - **Built in:** [F08 Issues](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F08-issues.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#63-synced-tables).
+- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -293,11 +293,11 @@ erDiagram
 
 </dd></dl>
 
-## 7. Sync — issues join the engine
+## I. Sync — issues join the engine
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -319,7 +319,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -336,7 +336,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
