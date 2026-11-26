@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S4](README.md) · 47h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,40 +11,40 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — multipart, refresh, abort](#1-contract--multipart-refresh-abort)
-4. [2. Backend — in site-log-be](#2-backend--in-site-log-be)
-5. [3. Sync — multipart and resume](#3-sync--multipart-and-resume)
-6. [4. Sync — kill and relaunch reconciliation](#4-sync--kill-and-relaunch-reconciliation)
-7. [5. Sync — Wi-Fi only, dedupe, URL refresh](#5-sync--wi-fi-only-dedupe-url-refresh)
-8. [6. Sync — 200-file demo](#6-sync--200-file-demo)
-9. [7. Release — signing and TestFlight #1](#7-release--signing-and-testflight-1)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — multipart, refresh, abort](#c-contract--multipart-refresh-abort)
+4. [2. Backend — in site-log-be](#d-backend--in-site-log-be)
+5. [3. Sync — multipart and resume](#e-sync--multipart-and-resume)
+6. [4. Sync — kill and relaunch reconciliation](#f-sync--kill-and-relaunch-reconciliation)
+7. [5. Sync — Wi-Fi only, dedupe, URL refresh](#g-sync--wi-fi-only-dedupe-url-refresh)
+8. [6. Sync — 200-file demo](#h-sync--200-file-demo)
+9. [7. Release — signing and TestFlight #1](#i-release--signing-and-testflight-1)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** files from 5 MiB upload in 8 MiB parts and resume part by part after a kill, an expired URL or airplane mode; the first TestFlight build ships.
 - **Demo — offline:** 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on cellular sends zero bytes.
 - **Demo — signed in:** 200 files / 2 GB finish with a kill in the middle; TestFlight installs on a real device.
-- **Spec:** [04.2](../../feature-docs/02-upload-sync.md#042-protocol), [04.5](../../feature-docs/02-upload-sync.md#045-policy), [03-backend §7](../../feature-docs/03-backend.md#7-uploads), [17 CI/CD](../../feature-docs/05-platform.md#17-cicd-and-testflight)
+- **Spec:** [04.2](../../feature-docs/02-upload-sync.md#ii-protocol), [04.5](../../feature-docs/02-upload-sync.md#v-policy), [03-backend §7](../../feature-docs/03-backend.md#g-uploads), [17 CI/CD](../../feature-docs/05-platform.md#e-cicd-and-testflight)
 - **Starts from:** F06. Domain, fake data, view models and the store are already built, so this feature starts at the contract and goes straight to the backend and transport.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--multipart-refresh-abort) | Contract | 1h | not start | Multipart plan, refresh, abort DTOs |
-| [2](#2-backend--in-site-log-be) | Backend | 6h | not start | site-log-be F07: multipart begin, `/parts/refresh`, abort |
-| [3](#3-sync--multipart-and-resume) | Sync | 14h | not start | Chunk planner, part upload, complete |
-| [4](#4-sync--kill-and-relaunch-reconciliation) | Sync | 8h | not start | Reattach · cancel · reset at launch |
-| [5](#5-sync--wi-fi-only-dedupe-url-refresh) | Sync | 5h | not start | Policy and proactive refresh |
-| [6](#6-sync--200-file-demo) | Sync | 3h | not start | Real coordinator behind the screens |
-| [7](#7-release--signing-and-testflight-1) | Release | 10h | not start | `v*` tag → TestFlight |
+| [1](#c-contract--multipart-refresh-abort) | Contract | 1h | not start | Multipart plan, refresh, abort DTOs |
+| [2](#d-backend--in-site-log-be) | Backend | 6h | not start | site-log-be F07: multipart begin, `/parts/refresh`, abort |
+| [3](#e-sync--multipart-and-resume) | Sync | 14h | not start | Chunk planner, part upload, complete |
+| [4](#f-sync--kill-and-relaunch-reconciliation) | Sync | 8h | not start | Reattach · cancel · reset at launch |
+| [5](#g-sync--wi-fi-only-dedupe-url-refresh) | Sync | 5h | not start | Policy and proactive refresh |
+| [6](#h-sync--200-file-demo) | Sync | 3h | not start | Real coordinator behind the screens |
+| [7](#i-release--signing-and-testflight-1) | Release | 10h | not start | `v*` tag → TestFlight |
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -71,11 +71,11 @@ fastlane/Fastfile, .github/workflows/testflight.yml                 # 7
 
 </dd></dl>
 
-## 1. Contract — multipart, refresh, abort
+## C. Contract — multipart, refresh, abort
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -108,17 +108,17 @@ sequenceDiagram
 
 </dd></dl>
 
-## 2. Backend — in site-log-be
+## D. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** files from 5 MiB upload in 8 MiB parts that survive a kill; expired part URLs are refreshed.
 - **Built in:** [F07 Multipart](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S4-resumable-upload/F07-multipart.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§7.2 Begin](../../feature-docs/03-backend.md#72-begin-and-put) · [§7.3 Complete](../../feature-docs/03-backend.md#73-complete) · [§7.4 Refresh, abort](../../feature-docs/03-backend.md#74-refresh-abort-media).
+- **API this feature uses:** [§7.2 Begin](../../feature-docs/03-backend.md#ii-begin-and-put) · [§7.3 Complete](../../feature-docs/03-backend.md#iii-complete) · [§7.4 Refresh, abort](../../feature-docs/03-backend.md#iv-refresh-abort-media).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -145,11 +145,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 3. Sync — multipart and resume
+## E. Sync — multipart and resume
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -174,16 +174,16 @@ flowchart LR
 
 </dd></dl>
 
-## 4. Sync — kill and relaunch reconciliation
+## F. Sync — kill and relaunch reconciliation
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** after a cold launch nothing sticks at 60%.
-- **Spec:** [04.3](../../feature-docs/02-upload-sync.md#043-ios-background-constraints)
+- **Spec:** [04.3](../../feature-docs/02-upload-sync.md#iii-ios-background-constraints)
 
 | Action | File | Holds |
 |---|---|---|
@@ -205,16 +205,16 @@ flowchart TD
 
 </dd></dl>
 
-## 5. Sync — Wi-Fi only, dedupe, URL refresh
+## G. Sync — Wi-Fi only, dedupe, URL refresh
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** respect Wi-Fi only (default on), never upload the same bytes twice, refresh URLs before they expire.
-- **Spec:** [04.5](../../feature-docs/02-upload-sync.md#045-policy)
+- **Spec:** [04.5](../../feature-docs/02-upload-sync.md#v-policy)
 
 | Rule | Where |
 |---|---|
@@ -237,11 +237,11 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Sync — 200-file demo
+## H. Sync — 200-file demo
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -262,16 +262,16 @@ flowchart LR
 
 </dd></dl>
 
-## 7. Release — signing and TestFlight #1
+## I. Release — signing and TestFlight #1
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** a `v*` tag becomes a TestFlight build with no local step.
-- **Spec:** [17](../../feature-docs/05-platform.md#17-cicd-and-testflight)
+- **Spec:** [17](../../feature-docs/05-platform.md#e-cicd-and-testflight)
 
 ![CI/CD pipeline: guards and lint, then build, then fastlane test; a v* tag runs fastlane beta](../../images/ci-cd-pipeline.svg)
 
@@ -289,7 +289,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -300,13 +300,13 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
 **2. Backend**
 
-- In site-log-be: `test/multipart.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S4-resumable-upload/F07-multipart.md#tests))
+- In site-log-be: `test/multipart.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S4-resumable-upload/F07-multipart.md#e-tests))
 
 **3–6. Sync**
 
@@ -319,7 +319,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
