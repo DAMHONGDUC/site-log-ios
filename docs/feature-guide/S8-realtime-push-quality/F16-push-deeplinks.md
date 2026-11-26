@@ -230,7 +230,7 @@ sequenceDiagram
 
 - **Goal:** the app registers its FCM token; the server pushes through FCM once when a session is fully verified.
 - **Built in:** [F16 Push](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F16-push.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§10 Push registration](../../feature-docs/03-backend.md#j-push-registration).
+- **API this feature uses:** [§J Push registration](../../feature-docs/03-backend.md#j-push-registration).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |

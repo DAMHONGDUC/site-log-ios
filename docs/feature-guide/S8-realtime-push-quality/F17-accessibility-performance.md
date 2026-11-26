@@ -96,7 +96,7 @@ flowchart LR
 | Action | File | Holds |
 |---|---|---|
 | <b class="tag-new">New</b> | `SiteLog/PrivacyInfo.xcprivacy` | Location, device ID, crash data declared |
-| — | Release build on device | Scenarios 1–5 of 05 §19; traces saved |
+| — | Release build on device | Scenarios 1–5 of 05 §G; traces saved |
 | — | TestFlight | Every feedback item closed |
 
 ```mermaid

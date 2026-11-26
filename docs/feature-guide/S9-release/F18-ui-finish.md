@@ -496,7 +496,7 @@ flowchart LR
 
 - **Goal:** the App Store build talks to production: separate data, watched, backed up.
 - **Built in:** [F18 Production](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S9-release/F18-production.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§1 Where it lives](../../feature-docs/03-backend.md#a-where-it-lives).
+- **API this feature uses:** [§A Where it lives](../../feature-docs/03-backend.md#a-where-it-lives).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
