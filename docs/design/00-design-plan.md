@@ -11,28 +11,28 @@
 
 <dl><dd>
 
-1. [Design principles](#1-design-principles)
-2. [Market scan and visual direction](#1a-market-scan-and-visual-direction)
-3. [Figma file structure](#2-figma-file-structure)
-4. [Screen inventory](#3-screen-inventory)
-5. [Status](#4-status-2026-11-17)
-6. [Order of work](#5-order-of-work)
+1. [Design principles](#a-design-principles)
+2. [Market scan and visual direction](#b-1a-market-scan-and-visual-direction)
+3. [Figma file structure](#c-figma-file-structure)
+4. [Screen inventory](#d-screen-inventory)
+5. [Status](#e-status-2026-11-17)
+6. [Order of work](#f-order-of-work)
 
 </dd></dl>
 
-## 1. Design principles
+## A. Design principles
 
 <dl><dd>
 
-- One-handed, thumb-reach: primary actions (camera, save) in the lower half — [01](../feature-docs/01-field-work.md#01-projects-sessions-locations).
+- One-handed, thumb-reach: primary actions (camera, save) in the lower half — [01](../feature-docs/01-field-work.md#b-projects-sessions-locations).
 - Readable outdoors and with gloves: min 44pt targets, 17pt body, high-contrast dark and light.
-- Offline is normal: no blocking spinners; "waiting" is never red — [09](../feature-docs/05-platform.md#091-upload-status-screen).
-- Camera is the home: sheets return to the camera, not to lists — [03](../feature-docs/01-field-work.md#031-flows).
+- Offline is normal: no blocking spinners; "waiting" is never red — [09](../feature-docs/05-platform.md#i-upload-status-screen).
+- Camera is the home: sheets return to the camera, not to lists — [03](../feature-docs/01-field-work.md#i-flows).
 - Severity colour is the only strong colour: Critical red, Major amber, Minor blue.
 
 </dd></dl>
 
-## 1a. Market scan and visual direction
+## B. 1a. Market scan and visual direction
 
 <dl><dd>
 
@@ -117,7 +117,7 @@
 
 </dd></dl>
 
-## 2. Figma file structure
+## C. Figma file structure
 
 <dl><dd>
 
@@ -140,7 +140,7 @@
 
 </dd></dl>
 
-## 3. Screen inventory
+## D. Screen inventory
 
 <dl><dd>
 
@@ -162,7 +162,7 @@
 
 </dd></dl>
 
-## 4. Status (2026-11-17)
+## E. Status (2026-11-17)
 
 <dl><dd>
 
@@ -186,7 +186,7 @@
 
 </dd></dl>
 
-## 5. Order of work
+## F. Order of work
 
 <dl><dd>
 
