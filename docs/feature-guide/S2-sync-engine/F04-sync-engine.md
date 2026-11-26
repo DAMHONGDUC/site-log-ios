@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S2](README.md) · 45h · skeleton guide — full code is added when this feature starts.
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 </dd></dl>
 
@@ -11,41 +11,41 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — pull and push payloads](#1-contract--pull-and-push-payloads)
-4. [2. Domain — sync status and use cases](#2-domain--sync-status-and-use-cases)
-5. [3. Fake data — engine over in-memory data sources](#3-fake-data--engine-over-in-memory-data-sources)
-6. [4. View models — sync status and account](#4-view-models--sync-status-and-account)
-7. [5. Local — outbox and cursor in SwiftData](#5-local--outbox-and-cursor-in-swiftdata)
-8. [6. Backend — in site-log-be](#6-backend--in-site-log-be)
-9. [7. Sync — real server, two devices](#7-sync--real-server-two-devices)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — pull and push payloads](#c-contract--pull-and-push-payloads)
+4. [2. Domain — sync status and use cases](#d-domain--sync-status-and-use-cases)
+5. [3. Fake data — engine over in-memory data sources](#e-fake-data--engine-over-in-memory-data-sources)
+6. [4. View models — sync status and account](#f-view-models--sync-status-and-account)
+7. [5. Local — outbox and cursor in SwiftData](#g-local--outbox-and-cursor-in-swiftdata)
+8. [6. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [7. Sync — real server, two devices](#i-sync--real-server-two-devices)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** one engine that moves every synced table between devices; projects, sessions and locations (F03) go first.
 - **Demo — offline:** edits queue in an outbox; the Sync tab says how many are waiting; relaunch keeps them.
 - **Demo — signed in:** two devices on one account converge within one interval; deletes propagate; an exported session never reopens.
-- **Spec:** [08.2 Protocol](../../feature-docs/02-upload-sync.md#082-protocol), [08.3 Client engine](../../feature-docs/02-upload-sync.md#083-client-engine), [03-backend §6](../../feature-docs/03-backend.md#6-sync)
+- **Spec:** [08.2 Protocol](../../feature-docs/02-upload-sync.md#ii-protocol-1), [08.3 Client engine](../../feature-docs/02-upload-sync.md#iii-client-engine), [03-backend §6](../../feature-docs/03-backend.md#f-sync)
 - **Starts from:** F02 (ID token, `HTTPClient`) and F03 (first syncable tables).
-- **Steps:** [How every feature runs](../README.md#how-every-feature-runs). The engine is built against an in-memory server in step 3, so most of the logic is done before the backend exists.
+- **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). The engine is built against an in-memory server in step 3, so most of the logic is done before the backend exists.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--pull-and-push-payloads) | Contract | 2h | not start | `/sync/pull`, `/sync/push` DTOs |
-| [2](#2-domain--sync-status-and-use-cases) | Domain | 1h | not start | `SyncStatus`, `SyncRepository`, use cases |
-| [3](#3-fake-data--engine-over-in-memory-data-sources) | Fake data | 18h | not start | Real engine over an in-memory outbox and an in-memory server |
-| [4](#4-view-models--sync-status-and-account) | View models | 3h | not start | Sync tab status, account |
-| [5](#5-local--outbox-and-cursor-in-swiftdata) | Local | 6h | not start | Outbox and cursor in SwiftData; F03 data sources write outbox rows |
-| [6](#6-backend--in-site-log-be) | Backend | 8h | not start | site-log-be F04: `/sync/pull`, `/sync/push` |
-| [7](#7-sync--real-server-two-devices) | Sync | 7h | not start | Remote data source on `HTTPClient`, two-device convergence |
+| [1](#c-contract--pull-and-push-payloads) | Contract | 2h | not start | `/sync/pull`, `/sync/push` DTOs |
+| [2](#d-domain--sync-status-and-use-cases) | Domain | 1h | not start | `SyncStatus`, `SyncRepository`, use cases |
+| [3](#e-fake-data--engine-over-in-memory-data-sources) | Fake data | 18h | not start | Real engine over an in-memory outbox and an in-memory server |
+| [4](#f-view-models--sync-status-and-account) | View models | 3h | not start | Sync tab status, account |
+| [5](#g-local--outbox-and-cursor-in-swiftdata) | Local | 6h | not start | Outbox and cursor in SwiftData; F03 data sources write outbox rows |
+| [6](#h-backend--in-site-log-be) | Backend | 8h | not start | site-log-be F04: `/sync/pull`, `/sync/push` |
+| [7](#i-sync--real-server-two-devices) | Sync | 7h | not start | Remote data source on `HTTPClient`, two-device convergence |
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -82,11 +82,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Contract — pull and push payloads
+## C. Contract — pull and push payloads
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -113,11 +113,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 2. Domain — sync status and use cases
+## D. Domain — sync status and use cases
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -140,11 +140,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Fake data — engine over in-memory data sources
+## E. Fake data — engine over in-memory data sources
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -172,7 +172,7 @@ flowchart TD
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -184,11 +184,11 @@ flowchart TD
 
 </dd></dl>
 
-## 4. View models — sync status and account
+## F. View models — sync status and account
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -211,11 +211,11 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — outbox and cursor in SwiftData
+## G. Local — outbox and cursor in SwiftData
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -240,17 +240,17 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** delta sync with per-user revisions; the server decides last write wins in SQL.
 - **Built in:** [F04 Sync](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S2-sync-engine/F04-sync.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6 Sync](../../feature-docs/03-backend.md#6-sync).
+- **API this feature uses:** [§6 Sync](../../feature-docs/03-backend.md#f-sync).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -276,11 +276,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 7. Sync — real server, two devices
+## I. Sync — real server, two devices
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -306,7 +306,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -324,7 +324,7 @@ flowchart LR
 
 **6. Backend**
 
-- In site-log-be: `test/sync.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S2-sync-engine/F04-sync.md#tests))
+- In site-log-be: `test/sync.test.ts` ([its tests](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S2-sync-engine/F04-sync.md#f-tests))
 
 **7. Sync**
 
@@ -334,7 +334,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
