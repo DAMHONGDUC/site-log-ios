@@ -6,7 +6,7 @@
 
 </dd></dl>
 
-## View
+## A. View
 
 <dl><dd>
 
@@ -42,7 +42,7 @@
 
 </dd></dl>
 
-## State
+## B. State
 
 <dl><dd>
 
@@ -56,7 +56,7 @@
 
 </dd></dl>
 
-## Architecture
+## C. Architecture
 
 <dl><dd>
 
@@ -67,7 +67,7 @@
 
 </dd></dl>
 
-## Style and Design System
+## D. Style and Design System
 
 <dl><dd>
 
@@ -96,7 +96,7 @@
 
 </dd></dl>
 
-## Localization
+## E. Localization
 
 <dl><dd>
 
@@ -118,7 +118,7 @@
 
 </dd></dl>
 
-## Concurrency
+## F. Concurrency
 
 <dl><dd>
 
@@ -127,7 +127,7 @@
 
 </dd></dl>
 
-## Quality
+## G. Quality
 
 <dl><dd>
 
@@ -139,7 +139,7 @@
 
 </dd></dl>
 
-## Example: localized `DevAction`
+## H. Example: localized `DevAction`
 
 <dl><dd>
 
@@ -175,7 +175,7 @@ Developer log strings (`AppLogger`) do not need localization. Add a separate `va
 
 </dd></dl>
 
-## PR Checklist
+## I. PR Checklist
 
 <dl><dd>
 
