@@ -12,23 +12,23 @@
 
 <dl><dd>
 
-1. [How work is split](#how-work-is-split)
-2. [Summary](#summary)
-3. [S0 — Foundation and access](#s0--foundation-and-access--54h)
-4. [S1 — Auth and projects](#s1--auth-and-projects--56h)
-5. [S2 — Sync engine](#s2--sync-engine--45h)
-6. [S3 — Capture and upload](#s3--capture-and-upload--60h)
-7. [S4 — Resumable upload · TestFlight #1](#s4--resumable-upload--testflight-1--47h)
-8. [S5 — Issues and markup](#s5--issues-and-markup--48h)
-9. [S6 — Reports and floor plans](#s6--reports-and-floor-plans--58h)
-10. [S7 — Checklists, DeviceLink, diagnostics · TestFlight #2](#s7--checklists-devicelink-diagnostics--testflight-2--49h)
-11. [S8 — Realtime, push, accessibility](#s8--realtime-push-accessibility--49h)
-12. [S9 — UI finish and App Store](#s9--ui-finish-and-app-store--54h)
-13. [Rules](#rules)
+1. [How work is split](#a-how-work-is-split)
+2. [Summary](#b-summary)
+3. [S0 — Foundation and access](#c-s0--foundation-and-access--54h)
+4. [S1 — Auth and projects](#d-s1--auth-and-projects--56h)
+5. [S2 — Sync engine](#e-s2--sync-engine--45h)
+6. [S3 — Capture and upload](#f-s3--capture-and-upload--60h)
+7. [S4 — Resumable upload · TestFlight #1](#g-s4--resumable-upload--testflight-1--47h)
+8. [S5 — Issues and markup](#h-s5--issues-and-markup--48h)
+9. [S6 — Reports and floor plans](#i-s6--reports-and-floor-plans--58h)
+10. [S7 — Checklists, DeviceLink, diagnostics · TestFlight #2](#j-s7--checklists-devicelink-diagnostics--testflight-2--49h)
+11. [S8 — Realtime, push, accessibility](#k-s8--realtime-push-accessibility--49h)
+12. [S9 — UI finish and App Store](#l-s9--ui-finish-and-app-store--54h)
+13. [Rules](#n-rules)
 
 </dd></dl>
 
-## How work is split
+## A. How work is split
 
 <dl><dd>
 
@@ -39,7 +39,7 @@ flowchart LR
     L --> B["Backend"] --> S["Sync<br/>signed in works"] --> T["Tests"]
 ```
 
-- Every feature runs these steps; a step that does not apply is skipped ([how every feature runs](feature-guide/README.md#how-every-feature-runs)).
+- Every feature runs these steps; a step that does not apply is skipped ([how every feature runs](feature-guide/README.md#b-how-every-feature-runs)).
 - **No fake repository.** Fake data lives only in data source `Impl`s; the repository is real from the fake-data step. The local and sync steps replace data source insides, never a type or its registration in `App/DI/`.
 - **Offline first inside every feature:** Continue offline works before the backend and sync steps start.
 - The UI skeleton (~30% of Figma, every screen) is done; a feature's view models replace its `FakeData` use in `App/Fakes/FakeData.swift`. The other ~70% of the UI is `F18`, last.
@@ -48,7 +48,7 @@ flowchart LR
 
 </dd></dl>
 
-## Summary
+## B. Summary
 
 <dl><dd>
 
@@ -78,7 +78,7 @@ flowchart TD
 
 </dd></dl>
 
-## S0 — Foundation and access · 54h
+## C. S0 — Foundation and access · 54h
 
 <dl><dd>
 
@@ -105,7 +105,7 @@ flowchart TD
 
 </dd></dl>
 
-## S1 — Auth and projects · 56h
+## D. S1 — Auth and projects · 56h
 
 <dl><dd>
 
@@ -133,7 +133,7 @@ flowchart TD
 
 </dd></dl>
 
-## S2 — Sync engine · 45h
+## E. S2 — Sync engine · 45h
 
 <dl><dd>
 
@@ -153,7 +153,7 @@ flowchart TD
 
 </dd></dl>
 
-## S3 — Capture and upload · 60h
+## F. S3 — Capture and upload · 60h
 
 <dl><dd>
 
@@ -183,7 +183,7 @@ flowchart TD
 
 </dd></dl>
 
-## S4 — Resumable upload · TestFlight #1 · 47h
+## G. S4 — Resumable upload · TestFlight #1 · 47h
 
 <dl><dd>
 
@@ -203,7 +203,7 @@ flowchart TD
 
 </dd></dl>
 
-## S5 — Issues and markup · 48h
+## H. S5 — Issues and markup · 48h
 
 <dl><dd>
 
@@ -233,7 +233,7 @@ flowchart TD
 
 </dd></dl>
 
-## S6 — Reports and floor plans · 58h
+## I. S6 — Reports and floor plans · 58h
 
 <dl><dd>
 
@@ -263,7 +263,7 @@ flowchart TD
 
 </dd></dl>
 
-## S7 — Checklists, DeviceLink, diagnostics · TestFlight #2 · 49h
+## J. S7 — Checklists, DeviceLink, diagnostics · TestFlight #2 · 49h
 
 <dl><dd>
 
@@ -301,7 +301,7 @@ flowchart TD
 
 </dd></dl>
 
-## S8 — Realtime, push, accessibility · 49h
+## K. S8 — Realtime, push, accessibility · 49h
 
 <dl><dd>
 
@@ -335,7 +335,7 @@ flowchart TD
 
 </dd></dl>
 
-## S9 — UI finish and App Store · 54h
+## L. S9 — UI finish and App Store · 54h
 
 <dl><dd>
 
@@ -358,7 +358,7 @@ flowchart TD
 
 </dd></dl>
 
-## S10 — Team and roles · 30h
+## M. S10 — Team and roles · 30h
 
 <dl><dd>
 
@@ -378,7 +378,7 @@ flowchart TD
 
 </dd></dl>
 
-## Rules
+## N. Rules
 
 <dl><dd>
 
