@@ -31,7 +31,7 @@
 - **Goal:** projects, sessions and locations end to end on the device, with every field the sync engine (F04) needs.
 - **Demo — offline:** project → 80 generated locations → walkthrough, all in airplane mode and kept after relaunch.
 - **Demo — signed in:** the same flow; the backend has the tables. Data starts moving between devices in F04.
-- **Spec:** [01](../../feature-docs/01-field-work.md#b-projects-sessions-locations), [00 §3 Data model](../../feature-docs/00-overview.md#d-data-model), [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables)
+- **Spec:** [01](../../feature-docs/01-field-work.md#b-projects-sessions-locations), [00 §D Data model](../../feature-docs/00-overview.md#d-data-model), [03-backend §F.III](../../feature-docs/03-backend.md#iii-synced-tables)
 - **Starts from:** the skeleton screens (~30% of Figma) that read `App/Fakes/FakeData.swift`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Sync is done in F04: these are its first tables.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -242,7 +242,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types and methods; inside they read and write SwiftData. Repositories and screens do not change.
-- **Spec:** [00 §3.4](../../feature-docs/00-overview.md#iv-schema-versioning)
+- **Spec:** [00 §D.IV](../../feature-docs/00-overview.md#iv-schema-versioning)
 
 | Action | File | Holds |
 |---|---|---|
@@ -285,12 +285,12 @@ flowchart LR
 
 - **Goal:** the server tables for projects, locations and sessions exist before F04 syncs them.
 - **Built in:** [F03 Projects](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
+- **API this feature uses:** [§F.III Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
 |---|---|---|
-| Tables `projects`, `locations`, `sessions` | DTOs in `DataLayer/Models/Remote/` with the same fields | Field names match [site-log-be 01-api §6.3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables) |
+| Tables `projects`, `locations`, `sessions` | DTOs in `DataLayer/Models/Remote/` with the same fields | Field names match [site-log-be 01-api §F.III](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables) |
 | Foreign keys include `uid`; codes unique per project while live | Ids made by the app (`UUID`) | Nothing to call yet: sync is F04 |
 
 ```mermaid

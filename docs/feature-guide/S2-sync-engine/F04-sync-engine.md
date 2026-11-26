@@ -32,7 +32,7 @@
 - **Goal:** one engine that moves every synced table between devices; projects, sessions and locations (F03) go first.
 - **Demo — offline:** edits queue in an outbox; the Sync tab says how many are waiting; relaunch keeps them.
 - **Demo — signed in:** two devices on one account converge within one interval; deletes propagate; an exported session never reopens.
-- **Spec:** [08.2 Protocol](../../feature-docs/02-upload-sync.md#ii-protocol-1), [08.3 Client engine](../../feature-docs/02-upload-sync.md#iii-client-engine), [03-backend §6](../../feature-docs/03-backend.md#f-sync)
+- **Spec:** [08.2 Protocol](../../feature-docs/02-upload-sync.md#ii-protocol-1), [08.3 Client engine](../../feature-docs/02-upload-sync.md#iii-client-engine), [03-backend §F](../../feature-docs/03-backend.md#f-sync)
 - **Starts from:** F02 (ID token, `HTTPClient`) and F03 (first syncable tables).
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). The engine is built against an in-memory server in step 3, so most of the logic is done before the backend exists.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -250,7 +250,7 @@ flowchart LR
 
 - **Goal:** delta sync with per-user revisions; the server decides last write wins in SQL.
 - **Built in:** [F04 Sync](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S2-sync-engine/F04-sync.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§6 Sync](../../feature-docs/03-backend.md#f-sync).
+- **API this feature uses:** [§F Sync](../../feature-docs/03-backend.md#f-sync).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |

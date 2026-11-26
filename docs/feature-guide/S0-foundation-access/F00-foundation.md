@@ -356,7 +356,7 @@ flowchart TD
 <summary><strong>1.2 Layer packages</strong></summary>
 <dl><dd>
 
-- Each layer is a local Swift package in `Packages/` ([00-overview §4](../../feature-docs/00-overview.md#e-architecture)); the app target keeps only `App/` and `Presentation/`.
+- Each layer is a local Swift package in `Packages/` ([00-overview §E](../../feature-docs/00-overview.md#e-architecture)); the app target keeps only `App/` and `Presentation/`.
 - The package graph is the dependency rule: `DataLayer` → `DomainLayer` + `PlatformKit` + `Core`; `PlatformKit` → `Core`; `DomainLayer` and `Core` depend on nothing.
 
 | Rule | Why |
@@ -1148,7 +1148,7 @@ flowchart LR
 
 <dl><dd>
 
-- **Spec:** [05 §17](../../feature-docs/05-platform.md#e-cicd-and-testflight).
+- **Spec:** [05 §E](../../feature-docs/05-platform.md#e-cicd-and-testflight).
 
 ![CI/CD pipeline: guards and lint, then build, then fastlane test; a v* tag runs fastlane beta](../../images/ci-cd-pipeline.svg)
 
@@ -1444,7 +1444,7 @@ jobs:
 <summary><b>Code</b></summary>
 
 ```yaml
-# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §17.
+# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §E.
 name: PR checks
 
 on:
@@ -1669,7 +1669,7 @@ echo "OK: layer rules"
 
 ```bash
 #!/usr/bin/env bash
-# Enforces the layer rules in docs/feature-docs/00-overview.md §4.2.
+# Enforces the layer rules in docs/feature-docs/00-overview.md §E.II.
 # Package dependencies already stop Domain and Core from using other layers; these rules cover the rest.
 set -euo pipefail
 
@@ -1846,7 +1846,7 @@ jobs:
 <summary><b>Code</b></summary>
 
 ```yaml
-# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §17.
+# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §E.
 name: PR checks
 
 on:
@@ -2192,7 +2192,7 @@ public struct DSGallery: View {
 | Backend piece | The app | Check from the app |
 |---|---|---|
 | `GET /health` | Reachability; the `Date` header feeds the trusted clock | Safari on the iPhone opens `https://api-staging.<domain>/health` → `{"status":"ok"}` |
-| Error contract `{ "error": { "code", "message" } }` | `HTTPClient` maps status codes ([03-backend §3](../../feature-docs/03-backend.md#c-errors-and-retries)) | — |
+| Error contract `{ "error": { "code", "message" } }` | `HTTPClient` maps status codes ([03-backend §C](../../feature-docs/03-backend.md#c-errors-and-retries)) | — |
 | Staging on AWS (EC2, RDS, S3) | Debug and TestFlight builds point at it (step 6) | — |
 
 ```mermaid
@@ -2216,7 +2216,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** each build configuration knows its backend; Debug can reach a backend running on the Mac.
-- **Spec:** [03-backend §1](../../feature-docs/03-backend.md#a-where-it-lives), [§12](../../feature-docs/03-backend.md#l-testing-against-a-local-backend)
+- **Spec:** [03-backend §A](../../feature-docs/03-backend.md#a-where-it-lives), [§L](../../feature-docs/03-backend.md#l-testing-against-a-local-backend)
 - Skeleton step: full code is added when this step starts.
 
 | Action | File | Holds |

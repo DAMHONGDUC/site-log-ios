@@ -31,7 +31,7 @@
 - **Goal:** Sign in with Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.
 - **Demo — offline:** Continue offline still works; Settings › Account offers sign-in.
 - **Demo — signed in:** A2 → Sign in with Apple → tabs; relaunch in airplane mode goes straight in; a call without a token gets `401`.
-- **Spec:** [08.1 Offline-first and auth](../../feature-docs/02-upload-sync.md#i-offline-first-and-auth), [03-backend §5 Auth and account](../../feature-docs/03-backend.md#e-auth-and-account)
+- **Spec:** [08.1 Offline-first and auth](../../feature-docs/02-upload-sync.md#i-offline-first-and-auth), [03-backend §E Auth and account](../../feature-docs/03-backend.md#e-auth-and-account)
 - **Starts from:** F01 (`SignInViewModel` with logging stubs) and the skeleton `Settings/Account/`.
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Sync is `—`: auth has no synced table.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -274,7 +274,7 @@ flowchart LR
 
 - **Goal:** every call carries a fresh ID token; the backend answers `401` without one and can delete the whole account.
 - **Built in:** [F02 Auth](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§2 Calling](../../feature-docs/03-backend.md#b-calling-the-api) · [§3 Errors](../../feature-docs/03-backend.md#c-errors-and-retries) · [§5 Auth and account](../../feature-docs/03-backend.md#e-auth-and-account).
+- **API this feature uses:** [§B Calling](../../feature-docs/03-backend.md#b-calling-the-api) · [§C Errors](../../feature-docs/03-backend.md#c-errors-and-retries) · [§E Auth and account](../../feature-docs/03-backend.md#e-auth-and-account).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
