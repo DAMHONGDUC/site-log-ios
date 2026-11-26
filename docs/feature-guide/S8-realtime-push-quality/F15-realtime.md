@@ -31,7 +31,7 @@
 - **Goal:** an observation-only channel tells the app what the server has confirmed; a worker re-reads every object and flips it to `verified` or `mismatch`.
 - **Demo — offline:** no channel: the Sync tab is only slower, never red.
 - **Demo — signed in:** uploads turn “verified” as events arrive; a tampered object shows as a mismatch; `/verify` shows the new state.
-- **Spec:** [10 Realtime channel](../../feature-docs/02-upload-sync.md#d-realtime-progress-channel), [03-backend §9](../../feature-docs/03-backend.md#i-realtime-channel)
+- **Spec:** [10 Realtime channel](../../feature-docs/02-upload-sync.md#d-realtime-progress-channel), [03-backend §I](../../feature-docs/03-backend.md#i-realtime-channel)
 - **Starts from:** F06–F07 (upload store) and F10 (`/verify`).
 - **Steps:** [How every feature runs](../README.md#b-how-every-feature-runs). Local is `—`: events only move existing upload jobs forward.
 - **File tags:** <b class="tag-new">New</b> create the file · <b class="tag-edit">Edit</b> change only the part shown · <b class="tag-replace">Replace</b> overwrite the whole file.
@@ -198,7 +198,7 @@ flowchart LR
 
 - **Goal:** the server pushes upload state; a worker proves every stored file's hash.
 - **Built in:** [F15 Realtime](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F15-realtime.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§9 Realtime channel](../../feature-docs/03-backend.md#i-realtime-channel).
+- **API this feature uses:** [§I Realtime channel](../../feature-docs/03-backend.md#i-realtime-channel).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |

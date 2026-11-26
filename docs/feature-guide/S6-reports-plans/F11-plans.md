@@ -228,7 +228,7 @@ flowchart LR
 
 - **Goal:** plan sheets sync; plan files upload under the plan key; pins point at real sheets.
 - **Built in:** [F11 Plans](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S6-reports-plans/F11-plans.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§7.1 Keys](../../feature-docs/03-backend.md#i-keys) · [§6.3 Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
+- **API this feature uses:** [§G.I Keys](../../feature-docs/03-backend.md#i-keys) · [§F.III Synced tables](../../feature-docs/03-backend.md#iii-synced-tables).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |

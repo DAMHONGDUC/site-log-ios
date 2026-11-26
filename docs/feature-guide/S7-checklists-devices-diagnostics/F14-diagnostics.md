@@ -191,7 +191,7 @@ flowchart LR
 
 | Action | File | Holds |
 |---|---|---|
-| — | Release build on device | Instruments scenarios 1–5 from [05 §19](../../feature-docs/05-platform.md#g-performance-profiling-with-instruments) |
+| — | Release build on device | Instruments scenarios 1–5 from [05 §G](../../feature-docs/05-platform.md#g-performance-profiling-with-instruments) |
 | <b class="tag-edit">Edit</b> | git tag | `v0.x.0` runs `testflight.yml` |
 
 ```mermaid
