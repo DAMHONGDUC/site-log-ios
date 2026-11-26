@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Product, market, data model, architecture, data flows, infrastructure, conventions.
-- Feature specs live in five files ([§8](#8-feature-specs)); spec numbers `01`–`19` are stable and
+- Feature specs live in five files ([§8](#i-feature-specs)); spec numbers `01`–`19` are stable and
   used by [ROADMAP.md](../ROADMAP.md), which also owns the build order.
 - This is the approved target design, not a claim that every feature or dependency is implemented.
   `project.yml` and source files show the current implementation; feature guides show the build steps.
@@ -17,20 +17,20 @@
 
 <dl><dd>
 
-1. [Product](#1-product) — positioning, core rule, stack, non-goals
-2. [Market](#2-market)
-3. [Data model](#3-data-model)
-4. [Architecture](#4-architecture) — layout, layers, MVVM, Factory, startup, errors
-5. [Data flows](#5-data-flows)
-6. [Infrastructure](#6-infrastructure)
-7. [Conventions](#7-conventions)
-8. [Feature specs](#8-feature-specs)
-9. [Decisions](#9-decisions) — D01–D21, why each library, engine and package split
-10. [Beginner glossary](#beginner-glossary) — common SwiftUI and architecture terms
+1. [Product](#b-product) — positioning, core rule, stack, non-goals
+2. [Market](#c-market)
+3. [Data model](#d-data-model)
+4. [Architecture](#e-architecture) — layout, layers, MVVM, Factory, startup, errors
+5. [Data flows](#f-data-flows)
+6. [Infrastructure](#g-infrastructure)
+7. [Conventions](#h-conventions)
+8. [Feature specs](#i-feature-specs)
+9. [Decisions](#j-decisions) — D01–D21, why each library, engine and package split
+10. [Beginner glossary](#a-beginner-glossary) — common SwiftUI and architecture terms
 
 </dd></dl>
 
-## Beginner glossary
+## A. Beginner glossary
 
 <dl><dd>
 
@@ -53,7 +53,7 @@
 
 </dd></dl>
 
-## 1. Product
+## B. Product
 
 <dl><dd>
 
@@ -68,7 +68,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 → reach WiFi, background upload → export signed PDF report
 ```
 
-### 1.1 Positioning and constraints
+### I. Positioning and constraints
 
 <dl><dd>
 
@@ -85,7 +85,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 </dd></dl>
 
-### 1.2 Core rule
+### II. Core rule
 
 <dl><dd>
 
@@ -95,37 +95,37 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 </dd></dl>
 
-### 1.3 Stack
+### III. Stack
 
 <dl><dd>
 
 | Area | Choice |
 |---|---|
 | UI | SwiftUI, iOS 18.6 deployment target; Swift 6 strict concurrency, `MainActor` default isolation |
-| Architecture | Clean Architecture (Presentation · Domain · Data), MVVM; `DomainLayer`, `DataLayer`, `Core`, `DesignSystem` are local Swift packages, Presentation lives in the app target ([D09](#d09--layers-as-local-swift-packages)) |
-| Dependency injection | [Factory](https://github.com/hmlongco/Factory) 3.x (`FactoryKit`) ([D01](#d01--factory-for-dependency-injection)) |
+| Architecture | Clean Architecture (Presentation · Domain · Data), MVVM; `DomainLayer`, `DataLayer`, `Core`, `DesignSystem` are local Swift packages, Presentation lives in the app target ([D09](#ix-d09--layers-as-local-swift-packages)) |
+| Dependency injection | [Factory](https://github.com/hmlongco/Factory) 3.x (`FactoryKit`) ([D01](#i-d01--factory-for-dependency-injection)) |
 | Concurrency | Swift Concurrency — `actor` for upload, `@MainActor` for view models |
 | Local store | SwiftData (`#Unique`, `#Index` need iOS 18) |
 | Media | AVFoundation (`AVCaptureSession`, `AVAssetWriter`) |
 | Plans | PDFKit + `CATiledLayer` |
 | Crypto | CryptoKit + iOS Data Protection, keys in Keychain |
 | External devices | CoreBluetooth |
-| Transport | Hand-written background `URLSession` engine ([D02](#d02--hand-written-upload-engine)) |
+| Transport | Hand-written background `URLSession` engine ([D02](#ii-d02--hand-written-upload-engine)) |
 | Object storage | Amazon S3, multipart + presigned URLs |
-| Realtime | Hand-written `URLSessionWebSocketTask` channel ([D04](#d04--websocket-realtime-channel)) |
-| Remote images | [Kingfisher](https://github.com/onevcat/Kingfisher) 8.x ([D05](#d05--kingfisher-for-remote-images)) |
-| Auth / crash / push | Firebase iOS SDK 12.x: Auth, Crashlytics, Messaging — **no Firestore** ([D07](#d07--firebase-crashlytics), [D21](#d21--firebase-cloud-messaging-for-push)) |
-| Tests | Swift Testing, `FactoryTesting`; swift-snapshot-testing optional, last (F18) ([testing](05-platform.md#testing-strategy)) |
+| Realtime | Hand-written `URLSessionWebSocketTask` channel ([D04](#iv-d04--websocket-realtime-channel)) |
+| Remote images | [Kingfisher](https://github.com/onevcat/Kingfisher) 8.x ([D05](#v-d05--kingfisher-for-remote-images)) |
+| Auth / crash / push | Firebase iOS SDK 12.x: Auth, Crashlytics, Messaging — **no Firestore** ([D07](#vii-d07--firebase-crashlytics), [D21](#xxi-d21--firebase-cloud-messaging-for-push)) |
+| Tests | Swift Testing, `FactoryTesting`; swift-snapshot-testing optional, last (F18) ([testing](05-platform.md#d-testing-strategy)) |
 | Tooling | XcodeGen, SwiftLint, swift-format, Fastlane, GitHub Actions |
 | Dev only | [Inject](https://github.com/krzysztofzablocki/Inject) 1.6.0 + InjectionNext (hot reload, Debug) |
-| Backend | Separate repo [site-log-be](https://github.com/DAMHONGDUC/site-log-be): Node 24 + TypeScript + Fastify, PostgreSQL 16 on AWS, raw SQL, hand-written sync ([03 API](03-backend.md), [D03](#d03--node--postgresql-backend-hand-written-sync)) |
+| Backend | Separate repo [site-log-be](https://github.com/DAMHONGDUC/site-log-be): Node 24 + TypeScript + Fastify, PostgreSQL 16 on AWS, raw SQL, hand-written sync ([03 API](03-backend.md), [D03](#iii-d03--node--postgresql-backend-hand-written-sync)) |
 
 - This table records the selected target stack. A dependency is part of the app only after it appears
   in [`project.yml`](../../project.yml).
 
 </dd></dl>
 
-### 1.4 Non-goals
+### IV. Non-goals
 
 <dl><dd>
 
@@ -141,7 +141,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 </dd></dl>
 
-## 2. Market
+## C. Market
 
 <dl><dd>
 
@@ -149,32 +149,32 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 | App | Position | Taken for SiteLog |
 |---|---|---|
-| Fieldwire, SnagR, PlanInspect | Drawing-centric punch lists | Pins on floor plans ([11](01-field-work.md#11-floor-plans-and-issue-pins)) |
-| SnagPal, IssMan | Photo → annotate → pin → branded PDF | Annotation ([12](01-field-work.md#12-annotation-and-verifiable-stamps)), branded PDF ([05](04-reporting-security.md#05-pdf-and-spreadsheet-export)) |
+| Fieldwire, SnagR, PlanInspect | Drawing-centric punch lists | Pins on floor plans ([11](01-field-work.md#f-floor-plans-and-issue-pins)) |
+| SnagPal, IssMan | Photo → annotate → pin → branded PDF | Annotation ([12](01-field-work.md#g-annotation-and-verifiable-stamps)), branded PDF ([05](04-reporting-security.md#b-pdf-and-spreadsheet-export)) |
 | CompanyCam | Photo-first, auto-organized | Camera is home |
 | Timemark | Tamper-resistant timestamp, per-photo code | Trusted time + verification code |
-| GoAudits, SafetyCulture | Template inspections | Checklists ([13](01-field-work.md#13-checklist-templates)) |
+| GoAudits, SafetyCulture | Template inspections | Checklists ([13](01-field-work.md#h-checklist-templates)) |
 | PlanGrid / Autodesk Build | Enterprise | Reviewers cite cost and learning curve — stay single-operator |
 
 | Reported pain | SiteLog's answer |
 |---|---|
-| "Uploads stall or complete with photos missing" | Per-part state machine, ETag checks, server hash cross-check ([04](02-upload-sync.md#04-upload-engine)) |
-| "Photos vanish on reload; comments fail silently" | Local store is truth; nothing deleted until `synced` ([09](05-platform.md#09-diagnostics-and-observability)) |
-| "Sync failed with no explanation" | Plain-language reasons + redacted diagnostic bundle ([09](05-platform.md#09-diagnostics-and-observability)) |
-| "Slows or crashes with many photos" | Downsampled rendering, streaming hashes ([05](04-reporting-security.md#05-pdf-and-spreadsheet-export)) |
+| "Uploads stall or complete with photos missing" | Per-part state machine, ETag checks, server hash cross-check ([04](02-upload-sync.md#b-upload-engine)) |
+| "Photos vanish on reload; comments fail silently" | Local store is truth; nothing deleted until `synced` ([09](05-platform.md#c-diagnostics-and-observability)) |
+| "Sync failed with no explanation" | Plain-language reasons + redacted diagnostic bundle ([09](05-platform.md#c-diagnostics-and-observability)) |
+| "Slows or crashes with many photos" | Downsampled rendering, streaming hashes ([05](04-reporting-security.md#b-pdf-and-spreadsheet-export)) |
 
 | Edge | Why it matters | Answer |
 |---|---|---|
-| Verifiable capture | `Date()` is spoofable from Settings, breaking chain of custody | Wall clock + monotonic uptime + server offset, printed `timeConfidence`, server verification code ([12](01-field-work.md#12-annotation-and-verifiable-stamps)) |
-| Vietnamese handover | A signed two-party record documents acceptance; the legal effect depends on the local process | Signature page, before/after loop ([03](01-field-work.md#03-issues-and-before-after-pairing)), checklists are load-bearing |
+| Verifiable capture | `Date()` is spoofable from Settings, breaking chain of custody | Wall clock + monotonic uptime + server offset, printed `timeConfidence`, server verification code ([12](01-field-work.md#g-annotation-and-verifiable-stamps)) |
+| Vietnamese handover | A signed two-party record documents acceptance; the legal effect depends on the local process | Signature page, before/after loop ([03](01-field-work.md#d-issues-and-before-after-pairing)), checklists are load-bearing |
 
 </dd></dl>
 
-## 3. Data model
+## D. Data model
 
 <dl><dd>
 
-### 3.1 Hierarchy
+### I. Hierarchy
 
 <dl><dd>
 
@@ -194,7 +194,7 @@ Project
 
 </dd></dl>
 
-### 3.2 Entities
+### II. Entities
 
 <dl><dd>
 
@@ -213,17 +213,17 @@ Project
 
 </dd></dl>
 
-### 3.3 UploadState
+### III. UploadState
 
 <dl><dd>
 
 - `pending → uploading → synced`; `failed` reachable from `uploading`.
 - `failed` is not terminal and never deletes local files.
-- Full job state machine: [04](02-upload-sync.md#04-upload-engine).
+- Full job state machine: [04](02-upload-sync.md#b-upload-engine).
 
 </dd></dl>
 
-### 3.4 Schema versioning
+### IV. Schema versioning
 
 <dl><dd>
 
@@ -236,7 +236,7 @@ Project
 
 </dd></dl>
 
-## 4. Architecture
+## E. Architecture
 
 <dl><dd>
 
@@ -262,7 +262,7 @@ flowchart LR
     I --> C
 ```
 
-### 4.1 Repo layout
+### I. Repo layout
 
 <dl><dd>
 
@@ -309,11 +309,11 @@ site-log-ios/
 
 - Add package folders as their first files are implemented. When a `.gitkeep` is needed to retain an
   empty app folder, `project.yml` excludes it from the build.
-- Why packages: [D09](#d09--layers-as-local-swift-packages); what goes in data sources vs PlatformKit: [D11](#d11--data-sources-in-datalayer-platformkit-for-system-services).
+- Why packages: [D09](#ix-d09--layers-as-local-swift-packages); what goes in data sources vs PlatformKit: [D11](#xi-d11--data-sources-in-datalayer-platformkit-for-system-services).
 
 </dd></dl>
 
-### 4.2 Layers and dependency rules
+### II. Layers and dependency rules
 
 <dl><dd>
 
@@ -343,7 +343,7 @@ site-log-ios/
 | Data sources and PlatformKit take their configuration (base URL, bucket) through `init`; they never read `AppConfig` | Review |
 | Data sources never use repositories or each other; a store may implement a PlatformKit protocol (`Local/Persistence/UploadStoreImpl` → `PlatformKit/UploadKit`) | Review |
 | PlatformKit holds system services and standalone engines on system APIs; reading or writing app data is a data source | Review |
-| PlatformKit is a library ([D16](#d16--platformkit-is-a-library-not-a-ring)): no Domain or Data types, no business rules; it may know the external formats it speaks (backend messages, BLE profiles, PDF layout) | CI `check-imports.sh` (no `DomainLayer` / `DataLayer` import) + review |
+| PlatformKit is a library ([D16](#xvi-d16--platformkit-is-a-library-not-a-ring)): no Domain or Data types, no business rules; it may know the external formats it speaks (backend messages, BLE profiles, PDF layout) | CI `check-imports.sh` (no `DomainLayer` / `DataLayer` import) + review |
 | Only `DataLayer` wraps PlatformKit for the app: it holds the PlatformKit protocol, maps its records and errors to entities and Domain errors | Review |
 | `UploadKit` and `Realtime` use nothing from the rest of the app, and not each other | Review |
 | `DesignSystem` uses nothing from the app | Compiler (separate package, no dependencies) |
@@ -351,7 +351,7 @@ site-log-ios/
 
 </dd></dl>
 
-### 4.3 MVVM, use cases, repositories
+### III. MVVM, use cases, repositories
 
 <dl><dd>
 
@@ -360,18 +360,18 @@ site-log-ios/
 | `View` | Layout only: no business `if`, no `ModelContext`, no async work; a full screen is named `<Name>Screen` |
 | `ViewModel` | `@MainActor @Observable final class`; calls use cases; exposes `Sendable` row structs |
 | Row struct | `LocationRow`, `IssueSnapshot`; never an entity or `PersistentModel` |
-| Route | `<Feature>Route` enum, `Hashable`, cases carry ids only; `<feature>Destinations()` turns a route into its screen ([D19](#d19--feature-routes-and-a-coordinator-per-stack)) |
+| Route | `<Feature>Route` enum, `Hashable`, cases carry ids only; `<feature>Destinations()` turns a route into its screen ([D19](#xix-d19--feature-routes-and-a-coordinator-per-stack)) |
 | Coordinator | `NavigationCoordinator`, one per `NavigationStack` (`CoordinatedStack`), owns the path; views push routes, never views; sheets and full-screen covers stay local state |
 | Use case | One per user action, a `struct` with one `execute`, one file each in `DomainLayer/UseCases/<Feature>/`; depends on repository protocols only |
 | Repository | One per aggregate: `ProjectRepository`, `CaptureRepository`, `IssueRepository`, … |
 
 </dd></dl>
 
-### 4.4 Composition root (Factory)
+### IV. Composition root (Factory)
 
 <dl><dd>
 
-- All registrations live in `SiteLog/App/DI/`, one `extension Container` file per layer ([D20](#d20--di-files-split-by-layer)):
+- All registrations live in `SiteLog/App/DI/`, one `extension Container` file per layer ([D20](#xx-d20--di-files-split-by-layer)):
 
 | File | Registers |
 |---|---|
@@ -437,19 +437,19 @@ struct SplashScreen: View {
 ```
 
 - Splash pattern: the View gets its ViewModel through `init`, renders its state, starts async work in `.task`.
-- Feature screens pass use cases to the ViewModel `init`; `Container.shared` resolves them at the composition boundary ([D14](#d14--view-models-take-use-cases-through-init)).
+- Feature screens pass use cases to the ViewModel `init`; `Container.shared` resolves them at the composition boundary ([D14](#xiv-d14--view-models-take-use-cases-through-init)).
 
 | Rule | Detail |
 |---|---|
 | Scope | PlatformKit services and stateful services `.singleton`; use cases unscoped |
-| Resolution | View models take use cases through `init` and never import `FactoryKit`; the view resolves them with `Container.shared` ([D14](#d14--view-models-take-use-cases-through-init)) |
+| Resolution | View models take use cases through `init` and never import `FactoryKit`; the view resolves them with `Container.shared` ([D14](#xiv-d14--view-models-take-use-cases-through-init)) |
 | Previews | The registered repositories; Debug `seedSampleData()` gives them sample data |
 | Tests | View models: built directly on test doubles, no container; registrations: `@Suite(.container)` from `FactoryTesting` |
 | Injected seams | Repositories, `AppClock`, `UploadStore`, `UploadTransport`, `CaptureSessionControlling`, `RandomNumberGenerator` |
 
 </dd></dl>
 
-### 4.5 Startup sequence
+### V. Startup sequence
 
 <dl><dd>
 
@@ -468,7 +468,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### 4.6 Error handling
+### VI. Error handling
 
 <dl><dd>
 
@@ -493,11 +493,11 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-## 5. Data flows
+## F. Data flows
 
 <dl><dd>
 
-### 5.1 Capture → stored evidence
+### I. Capture → stored evidence
 
 <dl><dd>
 
@@ -511,11 +511,11 @@ struct SplashScreen: View {
 | 6 | Thumbnail to UI | `@MainActor` | — |
 
 - **Invariant:** no DB row without a hash; no file without a row for longer than one launch.
-- Upload, reconciliation, sync: [02-upload-sync.md](02-upload-sync.md). Report export: [05](04-reporting-security.md#05-pdf-and-spreadsheet-export).
+- Upload, reconciliation, sync: [02-upload-sync.md](02-upload-sync.md). Report export: [05](04-reporting-security.md#b-pdf-and-spreadsheet-export).
 
 </dd></dl>
 
-### 5.2 Concurrency map
+### II. Concurrency map
 
 <dl><dd>
 
@@ -536,11 +536,11 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-## 6. Infrastructure
+## G. Infrastructure
 
 <dl><dd>
 
-### 6.1 Filesystem
+### I. Filesystem
 
 <dl><dd>
 
@@ -559,7 +559,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### 6.2 Configuration
+### II. Configuration
 
 <dl><dd>
 
@@ -570,27 +570,27 @@ struct SplashScreen: View {
 | AWS credentials, bucket names | Backend (site-log-be) configuration | Never in the app; the app only gets presigned URLs ([03-backend.md](03-backend.md)) |
 
 - Current project has one `SiteLog` scheme with Debug and Release configurations. Additional
-  environments and schemes are future work; CI status is in [17](05-platform.md#17-cicd-and-testflight).
+  environments and schemes are future work; CI status is in [17](05-platform.md#e-cicd-and-testflight).
 
 </dd></dl>
 
 </dd></dl>
 
-## 7. Conventions
+## H. Conventions
 
 <dl><dd>
 
 | Rule | Detail |
 |---|---|
 | Layers | Dependencies point inward; `DomainLayer` imports no frameworks |
-| Dependencies | Only well-known packages SwiftUI developers commonly use: mature, widely adopted, actively maintained, listed on [Swift Package Index](https://swiftpackageindex.com); prefer Apple frameworks; add via `project.yml`; record the choice in [§9 Decisions](#9-decisions) |
+| Dependencies | Only well-known packages SwiftUI developers commonly use: mature, widely adopted, actively maintained, listed on [Swift Package Index](https://swiftpackageindex.com); prefer Apple frameworks; add via `project.yml`; record the choice in [§9 Decisions](#j-decisions) |
 | Constants | In dedicated `enum`s; spacing via `DSSpacing`, typography via `DSTextStyle`, and color via `DSColor` in `DesignSystem` |
 | User-facing text | Keep translatable UI copy in `SiteLog/Presentation/Resources/Strings/Localizable.xcstrings`; fixed values such as names, dates, IDs, counts, measurements, and file names stay as direct values in Presentation. Never put user-facing literals in Domain or Data |
 | Text keys | Use short `snake_case` keys named for the UI role, such as `access.sign_in.title` or `access.sign_in.description`; do not derive keys from the displayed wording. The String Catalog holds the actual translated copy. Keep fixed display values out of the catalog. Do not build sentences by concatenating localized fragments. When a DesignSystem component accepts `String`, pass `String(localized: "feature.screen.description")` so it receives translated text |
 | Current catalog status | UI text keys live in `SiteLog/Presentation/Resources/Strings/Localizable.xcstrings`; add each key there with its default-language value before using it |
 | Examples | Keep code snippets short, use explicit types, and explain one idea at a time; label pseudocode and target contracts so readers do not mistake them for current, runnable code |
 | Logging | Every action logs with data, successes included: `"Upload failed — {captureId, part: 3/12, status: 503}"` |
-| Errors | Log `String(reflecting:)`; catch broad; **no `print`**; which layer catches: [§4.6](#46-error-handling) |
+| Errors | Log `String(reflecting:)`; catch broad; **no `print`**; which layer catches: [§4.6](#vi-error-handling) |
 | Startup | Each step guarded; crash reporting first |
 | SwiftUI body size | Extract subviews when `body` exceeds ~50 lines; see [SwiftUI rules](../swiftui-rules.md) |
 | Views | No business logic; view models orchestrate |
@@ -630,7 +630,7 @@ struct SplashScreen: View {
 
 **Adding a feature**
 
-- Steps and sprint order: [feature-guide/README.md](../feature-guide/README.md#how-every-feature-runs).
+- Steps and sprint order: [feature-guide/README.md](../feature-guide/README.md#b-how-every-feature-runs).
 
 1. Contract: DTOs, sync table columns and endpoint shapes, shared by app and backend.
 2. Domain: sync-ready entities (`UUID` id, `updatedAt`, `deletedAt`, `syncState`), repository protocol, use cases.
@@ -644,7 +644,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-## 8. Feature specs
+## I. Feature specs
 
 <dl><dd>
 
@@ -661,7 +661,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-## 9. Decisions
+## J. Decisions
 
 <dl><dd>
 
@@ -670,42 +670,42 @@ struct SplashScreen: View {
 
 | # | Decision | Status |
 |---|---|---|
-| [D01](#d01--factory-for-dependency-injection) | Factory for dependency injection | Accepted |
-| [D02](#d02--hand-written-upload-engine) | Hand-written upload engine on background `URLSession` | Accepted |
-| [D03](#d03--node--postgresql-backend-hand-written-sync) | Node + PostgreSQL backend, hand-written sync | Accepted |
-| [D04](#d04--websocket-realtime-channel) | WebSocket realtime channel | Accepted |
-| [D05](#d05--kingfisher-for-remote-images) | Kingfisher for remote images | Accepted |
-| [D06](#d06--test-libraries) | Swift Testing + FactoryTesting; snapshots optional, last | Accepted |
-| [D07](#d07--firebase-crashlytics) | Firebase Crashlytics for crash reporting | Accepted |
-| [D08](#d08--xcodegen-owns-the-xcode-project) | XcodeGen owns the Xcode project | Accepted |
-| [D09](#d09--layers-as-local-swift-packages) | Layers as local Swift packages | Accepted |
-| [D10](#d10--infrastructure-as-a-library-package) | Infrastructure as a library package | Superseded by D11 |
-| [D11](#d11--data-sources-in-datalayer-platformkit-for-system-services) | Data sources in DataLayer, PlatformKit for system services | Accepted |
-| [D12](#d12--mvvm-instead-of-presenters-and-output-ports) | MVVM instead of presenters and output ports | Accepted |
-| [D13](#d13--presentation-stays-in-the-app-target) | Presentation stays in the app target | Accepted |
-| [D14](#d14--view-models-take-use-cases-through-init) | View models take use cases through `init` | Accepted |
-| [D15](#d15--use-cases-return-entities) | Use cases return entities | Accepted |
-| [D16](#d16--platformkit-is-a-library-not-a-ring) | PlatformKit is a library, not a ring | Accepted |
-| [D17](#d17--rename-infrastructure-and-systemdesign) | Rename `Infrastructure` and `SystemDesign` | Accepted |
-| [D18](#d18--dev-menu-data-through-use-cases) | Dev menu data through use cases | Accepted |
-| [D19](#d19--feature-routes-and-a-coordinator-per-stack) | Feature routes and a coordinator per stack | Accepted |
-| [D20](#d20--di-files-split-by-layer) | DI files split by layer | Accepted |
-| [D21](#d21--firebase-cloud-messaging-for-push) | Firebase Cloud Messaging for push | Accepted |
+| [D01](#i-d01--factory-for-dependency-injection) | Factory for dependency injection | Accepted |
+| [D02](#ii-d02--hand-written-upload-engine) | Hand-written upload engine on background `URLSession` | Accepted |
+| [D03](#iii-d03--node--postgresql-backend-hand-written-sync) | Node + PostgreSQL backend, hand-written sync | Accepted |
+| [D04](#iv-d04--websocket-realtime-channel) | WebSocket realtime channel | Accepted |
+| [D05](#v-d05--kingfisher-for-remote-images) | Kingfisher for remote images | Accepted |
+| [D06](#vi-d06--test-libraries) | Swift Testing + FactoryTesting; snapshots optional, last | Accepted |
+| [D07](#vii-d07--firebase-crashlytics) | Firebase Crashlytics for crash reporting | Accepted |
+| [D08](#viii-d08--xcodegen-owns-the-xcode-project) | XcodeGen owns the Xcode project | Accepted |
+| [D09](#ix-d09--layers-as-local-swift-packages) | Layers as local Swift packages | Accepted |
+| [D10](#x-d10--infrastructure-as-a-library-package) | Infrastructure as a library package | Superseded by D11 |
+| [D11](#xi-d11--data-sources-in-datalayer-platformkit-for-system-services) | Data sources in DataLayer, PlatformKit for system services | Accepted |
+| [D12](#xii-d12--mvvm-instead-of-presenters-and-output-ports) | MVVM instead of presenters and output ports | Accepted |
+| [D13](#xiii-d13--presentation-stays-in-the-app-target) | Presentation stays in the app target | Accepted |
+| [D14](#xiv-d14--view-models-take-use-cases-through-init) | View models take use cases through `init` | Accepted |
+| [D15](#xv-d15--use-cases-return-entities) | Use cases return entities | Accepted |
+| [D16](#xvi-d16--platformkit-is-a-library-not-a-ring) | PlatformKit is a library, not a ring | Accepted |
+| [D17](#xvii-d17--rename-infrastructure-and-systemdesign) | Rename `Infrastructure` and `SystemDesign` | Accepted |
+| [D18](#xviii-d18--dev-menu-data-through-use-cases) | Dev menu data through use cases | Accepted |
+| [D19](#xix-d19--feature-routes-and-a-coordinator-per-stack) | Feature routes and a coordinator per stack | Accepted |
+| [D20](#xx-d20--di-files-split-by-layer) | DI files split by layer | Accepted |
+| [D21](#xxi-d21--firebase-cloud-messaging-for-push) | Firebase Cloud Messaging for push | Accepted |
 
 - D01–D08 accepted 2026-09-30, D09 2026-10-04, D10 2026-10-12, D11–D17 2026-10-13, D18–D20 2026-10-14, D21 2026-11-15. New decision: copy a section, keep its four parts, add a row above.
 
 ---
 
-### D01 — Factory for dependency injection
+### I. D01 — Factory for dependency injection
 
 <dl><dd>
 
 - **Context:** one place must bind `DataLayer` implementations to `DomainLayer` protocols and let previews
   and tests swap them; a hand-written `make…()` per use case grows with every feature.
 - **Decision:** [Factory](https://github.com/hmlongco/Factory) 3.x (`FactoryKit`).
-  - All registrations: `extension Container` in `SiteLog/App/DI/`, one file per layer ([D20](#d20--di-files-split-by-layer)).
+  - All registrations: `extension Container` in `SiteLog/App/DI/`, one file per layer ([D20](#xx-d20--di-files-split-by-layer)).
   - PlatformKit services and stateful services `.singleton`; use cases unscoped.
-  - View models resolve **use cases only**: `@ObservationIgnored @Injected(\.useCase)`. *Superseded by [D14](#d14--view-models-take-use-cases-through-init): use cases come in through `init`.*
+  - View models resolve **use cases only**: `@ObservationIgnored @Injected(\.useCase)`. *Superseded by [D14](#xiv-d14--view-models-take-use-cases-through-init): use cases come in through `init`.*
   - `DomainLayer`, `DataLayer` and `PlatformKit` never import `FactoryKit`.
 
 | Rejected | Why not |
@@ -723,11 +723,11 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D02 — Hand-written upload engine
+### II. D02 — Hand-written upload engine
 
 <dl><dd>
 
-- Spec: [04](02-upload-sync.md#04-upload-engine)
+- Spec: [04](02-upload-sync.md#b-upload-engine)
 
 - **Context:** a session produces 150–250 files and several GB that must reach S3 through network
   loss, suspension, termination, reboot and URL expiry — the product's core claim.
@@ -748,11 +748,11 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D03 — Node + PostgreSQL backend, hand-written sync
+### III. D03 — Node + PostgreSQL backend, hand-written sync
 
 <dl><dd>
 
-- Specs: [08](02-upload-sync.md#08-auth-and-sync), [14](03-backend.md)
+- Specs: [08](02-upload-sync.md#c-auth-and-sync), [14](03-backend.md)
 
 - **Context:** the backend signs S3 URLs, countersigns hashes, owns all metadata, serves delta sync
   to several devices, pushes job state. Firebase already covers identity and crashes.
@@ -773,11 +773,11 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D04 — WebSocket realtime channel
+### IV. D04 — WebSocket realtime channel
 
 <dl><dd>
 
-- Spec: [10](02-upload-sync.md#10-realtime-progress-channel)
+- Spec: [10](02-upload-sync.md#d-realtime-progress-channel)
 
 - **Context:** the server learns about assembly, checksum results and hash mismatches before the app,
   especially after a kill mid-upload.
@@ -798,7 +798,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D05 — Kingfisher for remote images
+### V. D05 — Kingfisher for remote images
 
 <dl><dd>
 
@@ -816,15 +816,15 @@ struct SplashScreen: View {
 
 - **Consequences:**
   - Cache key drops the presigned query string, or every URL refresh re-downloads.
-  - Cache cleared on sign-out and account deletion ([08](02-upload-sync.md#08-auth-and-sync)).
+  - Cache cleared on sign-out and account deletion ([08](02-upload-sync.md#c-auth-and-sync)).
 
 </dd></dl>
 
-### D06 — Test libraries
+### VI. D06 — Test libraries
 
 <dl><dd>
 
-- Strategy: [05 § Testing](05-platform.md#testing-strategy)
+- Strategy: [05 § Testing](05-platform.md#d-testing-strategy)
 
 - **Context:** domain logic and view models need fast tests on CI without a device; a guard against
   visual regressions on screens is useful but optional, so it waits for the last feature (F18).
@@ -847,11 +847,11 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D07 — Firebase Crashlytics
+### VII. D07 — Firebase Crashlytics
 
 <dl><dd>
 
-- Spec: [09](05-platform.md#09-diagnostics-and-observability)
+- Spec: [09](05-platform.md#c-diagnostics-and-observability)
 
 - **Context:** field crashes must be symbolicated, grouped and alerted; Firebase is already in for Auth.
 - **Decision:** Crashlytics (firebase-ios-sdk 12.x), initialized first at launch; dSYMs uploaded by the
@@ -864,15 +864,15 @@ struct SplashScreen: View {
 
 - **Consequences:**
   - No user content or PII in custom keys; IDs only.
-  - Startup never blocks on Crashlytics ([§4.5](#45-startup-sequence)).
+  - Startup never blocks on Crashlytics ([§4.5](#v-startup-sequence)).
 
 </dd></dl>
 
-### D08 — XcodeGen owns the Xcode project
+### VIII. D08 — XcodeGen owns the Xcode project
 
 <dl><dd>
 
-- How-to: [Dev setup § XcodeGen](05-platform.md#2-xcodegen)
+- How-to: [Dev setup § XcodeGen](05-platform.md#ii-xcodegen)
 
 - **Context:** `project.pbxproj` is hard to review and conflicts on merge; packages, settings and
   scheme environment should be readable in a diff.
@@ -893,13 +893,13 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D09 — Layers as local Swift packages
+### IX. D09 — Layers as local Swift packages
 
 <dl><dd>
 
 - **Context:** Clean Architecture needs layer boundaries. As folders in one target, only a CI script
   could stop a wrong reference; the compiler could not.
-- **Decision:** `DomainLayer`, `DataLayer`, `PlatformKit` ([D10](#d10--infrastructure-as-a-library-package)), `Core` and `DesignSystem`
+- **Decision:** `DomainLayer`, `DataLayer`, `PlatformKit` ([D10](#x-d10--infrastructure-as-a-library-package)), `Core` and `DesignSystem`
   are local Swift packages in `Packages/`; the app target keeps `App/` (composition root) and `Presentation/`.
   - The package graph is the dependency rule: `DataLayer` → `DomainLayer` + `PlatformKit` + `Core`; `PlatformKit` → `Core`; `DomainLayer` and `Core` depend on nothing.
   - `DataLayer`, not `Data`: a module named `Data` would clash with `Foundation.Data`.
@@ -917,11 +917,11 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D10 — Infrastructure as a library package
+### X. D10 — Infrastructure as a library package
 
 <dl><dd>
 
-- **Status:** superseded by [D11](#d11--data-sources-in-datalayer-platformkit-for-system-services) on 2026-10-13: data sources moved back to `DataLayer`; the package stays, for system services only.
+- **Status:** superseded by [D11](#xi-d11--data-sources-in-datalayer-platformkit-for-system-services) on 2026-10-13: data sources moved back to `DataLayer`; the package stays, for system services only.
 - **Context:** framework code (SwiftData, files, Keychain, camera, PDF, Bluetooth, HTTP, upload, WebSocket,
   Firebase Auth) sat in `DataLayer/DataSources/`, next to repositories, and could import `DomainLayer`.
   Nothing kept business rules out of it, and repositories and framework code shared one module.
@@ -945,7 +945,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D11 — Data sources in DataLayer, PlatformKit for system services
+### XI. D11 — Data sources in DataLayer, PlatformKit for system services
 
 <dl><dd>
 
@@ -981,7 +981,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D12 — MVVM instead of presenters and output ports
+### XII. D12 — MVVM instead of presenters and output ports
 
 <dl><dd>
 
@@ -998,7 +998,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D13 — Presentation stays in the app target
+### XIII. D13 — Presentation stays in the app target
 
 <dl><dd>
 
@@ -1015,7 +1015,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D14 — View models take use cases through init
+### XIV. D14 — View models take use cases through init
 
 <dl><dd>
 
@@ -1035,7 +1035,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D15 — Use cases return entities
+### XV. D15 — Use cases return entities
 
 <dl><dd>
 
@@ -1049,12 +1049,12 @@ struct SplashScreen: View {
 
 - **Consequences:**
   - Entities are `struct`s, so a view model only ever holds a copy; Domain state never changes behind a use case.
-  - View models still map entities to row structs ([§4.3](#43-mvvm-use-cases-repositories)); views never see an entity.
+  - View models still map entities to row structs ([§4.3](#iii-mvvm-use-cases-repositories)); views never see an entity.
   - A business rule (for example “Face ID needs the lock on”) lives in the use case, not the view model, even though the view model can build the entity.
 
 </dd></dl>
 
-### D16 — PlatformKit is a library, not a ring
+### XVI. D16 — PlatformKit is a library, not a ring
 
 <dl><dd>
 
@@ -1076,7 +1076,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D17 — Rename Infrastructure and SystemDesign
+### XVII. D17 — Rename Infrastructure and SystemDesign
 
 <dl><dd>
 
@@ -1097,7 +1097,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D18 — Dev menu data through use cases
+### XVIII. D18 — Dev menu data through use cases
 
 <dl><dd>
 
@@ -1115,7 +1115,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D19 — Feature routes and a coordinator per stack
+### XIX. D19 — Feature routes and a coordinator per stack
 
 <dl><dd>
 
@@ -1138,7 +1138,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D20 — DI files split by layer
+### XX. D20 — DI files split by layer
 
 <dl><dd>
 
@@ -1160,7 +1160,7 @@ struct SplashScreen: View {
 
 </dd></dl>
 
-### D21 — Firebase Cloud Messaging for push
+### XXI. D21 — Firebase Cloud Messaging for push
 
 <dl><dd>
 
@@ -1177,7 +1177,7 @@ struct SplashScreen: View {
 
 - **Consequences:**
   - The app links one more Firebase product; push still lives in `PlatformKit/Push/`, wrapped by `PushRemoteDataSourceImpl`.
-  - Backend: [site-log-be B09](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/00-overview.md#b09--firebase-cloud-messaging-for-push).
+  - Backend: [site-log-be B09](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/00-overview.md#ix-b09--firebase-cloud-messaging-for-push).
 
 </dd></dl>
 
