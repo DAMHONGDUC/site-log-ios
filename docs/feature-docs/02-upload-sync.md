@@ -78,7 +78,7 @@ public protocol UploadStore: Sendable {
 
 <dl><dd>
 
-- The backend never touches bytes. Endpoints: [03-backend.md §7](03-backend.md#g-uploads).
+- The backend never touches bytes. Endpoints: [03-backend.md §G](03-backend.md#g-uploads).
 
 | Step | Call | Returns |
 |---|---|---|
@@ -286,7 +286,7 @@ POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
 
 - **Revisions, not timestamps:** each row has a server-assigned `rev` from a per-user counter
   incremented in the write transaction, so it is gap-free and commit-ordered
-  ([03-backend.md §6](03-backend.md#f-sync)).
+  ([03-backend.md §F](03-backend.md#f-sync)).
 - Conflicts: `captures`, `issue_captures` insert-only (UUIDs cannot conflict); everything else LWW on
   `clientUpdatedAt`, tie-broken by `id`; `checklist_results` per `(run, item)`;
   **`sessions.state` monotonic** (`draft < active < closed < exported`) so an offline device cannot

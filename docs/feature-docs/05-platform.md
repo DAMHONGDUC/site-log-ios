@@ -75,7 +75,7 @@ flowchart LR
 | Step | Action |
 |---|---|
 | 1 | Xcode with an iPhone simulator; `brew install xcodegen xcode-build-server swiftlint xcbeautify` |
-| 2 | Optional, hot reload: [InjectionNext](https://github.com/johnno1962/InjectionNext/releases) in `/Applications` ([§5](#v-hot-reload)) |
+| 2 | Optional, hot reload: [InjectionNext](https://github.com/johnno1962/InjectionNext/releases) in `/Applications` ([§B.V](#v-hot-reload)) |
 | 3 | `xcodegen generate` |
 | 4 | Open the repo root in VS Code; install the recommended extensions ([`.vscode/extensions.json`](../../.vscode/extensions.json)) |
 | 5 | Build once (Xcode ⌘B or F5) → Command Palette → **SweetPad: Generate Build Server Config** → **Swift: Restart LSP Server** |
@@ -289,7 +289,7 @@ keybindings): Command Palette → **Preferences: Open Keyboard Shortcuts (JSON)*
 | Config changes go through `project.yml` | `xcodegen` overwrites the Xcode UI |
 | After `xcodegen`, let Xcode reload (**Revert**) | Reads the new `project.pbxproj` from disk |
 | Previews, Instruments, signing: Xcode | No VS Code equivalent |
-| Both editors format with `.swift-format` | Xcode via Hammerspoon ([§4](#iv-format-on-save-in-xcode)) |
+| Both editors format with `.swift-format` | Xcode via Hammerspoon ([§B.IV](#iv-format-on-save-in-xcode)) |
 
 </dd></dl>
 
@@ -445,7 +445,7 @@ enum DiagnosticsConstants {
 | Presentation | `SiteLogTests/Presentation` | Swift Testing | Planned: view models built on test doubles in `SiteLogTests/Doubles/` through `init`, no container |
 | Screens | `SiteLogTests/Snapshots` | swift-snapshot-testing | Optional, last (F18 step 10): each screen light, dark, `accessibility3` |
 | Flows | `SiteLogUITests` | XCUITest | Planned: smoke paths only, unlock → projects → capture → report |
-| Backend | [site-log-be](https://github.com/DAMHONGDUC/site-log-be) `test/` | vitest | Its own CI; run next to the app: [03-backend §12](03-backend.md#l-testing-against-a-local-backend) |
+| Backend | [site-log-be](https://github.com/DAMHONGDUC/site-log-be) `test/` | vitest | Its own CI; run next to the app: [03-backend §L](03-backend.md#l-testing-against-a-local-backend) |
 
 **Rules**
 
@@ -526,7 +526,7 @@ shared `DeepLink` type; a link during cold launch is not lost.
 - Delivery: Firebase Cloud Messaging → APNs ([D21](00-overview.md#xxi-d21--firebase-cloud-messaging-for-push)); the APNs key is uploaded to the Firebase project, never shipped.
 - Payload (FCM, `platform: "ios"`): `notification` (title, body) + data `deepLink` (`sitelog://session/<id>`), `account` (uid hash — ignore it when it is not the signed-in user); a destination only,
   state comes from the local store. Routes: `session`, `issue`, `project` (opens that project; with `kind: dueSoon` its Issues filtered to due tomorrow).
-- Kinds (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §10](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#j-devices)): You → Notifications (N4) has one switch per kind; the chosen list is sent as `kinds` with `POST /devices`, so each device keeps its own choices. F16 ships only `uploadsVerified` (one switch); the other kinds and `kinds` arrive with F19.
+- Kinds (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §J](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#j-devices)): You → Notifications (N4) has one switch per kind; the chosen list is sent as `kinds` with `POST /devices`, so each device keeps its own choices. F16 ships only `uploadsVerified` (one switch); the other kinds and `kinds` arrive with F19.
 - Authorization is requested on first launch, right after sign-in or Continue offline: the N1 screen explains why, then the system prompt (N2). iOS shows that prompt only once; after a denial, You → Notifications (N4) shows "Off" and opens iOS Settings.
 - Token: APNs token → `Messaging.messaging().apnsToken`; the FCM token from `MessagingDelegate` goes to `POST /devices`, logged truncated, re-sent when it changes.
 - Routing: `URL / push → parser → router (pending) → tab + <Feature>Route pushed on that tab’s NavigationCoordinator` (D19). The router

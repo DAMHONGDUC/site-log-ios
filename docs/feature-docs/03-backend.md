@@ -97,15 +97,15 @@ flowchart LR
 
 | Feature | Call | Section |
 |---|---|---|
-| F00 | `GET /health` | [§1](#a-where-it-lives) (clock, reachability) |
-| F02 Auth | `DELETE /account` | [§5](#e-auth-and-account) |
-| F04 Sync | `POST /sync/pull`, `POST /sync/push` | [§6](#f-sync) |
-| F06 Upload | `POST /uploads`, `POST /uploads/:id/complete`, `DELETE /uploads/:id`, `POST /media/urls` | [§7](#g-uploads) |
-| F07 Resumable upload | Multipart answer of `POST /uploads`, `POST /uploads/:id/parts/refresh` | [§7](#g-uploads) |
-| F10 Reports | `GET /verify/:code` | [§8](#h-verify) |
-| F15 Realtime | `WS /ws` | [§9](#i-realtime-channel) |
-| F16 Push | `POST /devices`, `DELETE /devices/:token` | [§10](#j-push-registration) |
-| F03, F05, F08–F12 | Their tables ride on `/sync` | [§6.3](#iii-synced-tables) |
+| F00 | `GET /health` | [§A](#a-where-it-lives) (clock, reachability) |
+| F02 Auth | `DELETE /account` | [§E](#e-auth-and-account) |
+| F04 Sync | `POST /sync/pull`, `POST /sync/push` | [§F](#f-sync) |
+| F06 Upload | `POST /uploads`, `POST /uploads/:id/complete`, `DELETE /uploads/:id`, `POST /media/urls` | [§G](#g-uploads) |
+| F07 Resumable upload | Multipart answer of `POST /uploads`, `POST /uploads/:id/parts/refresh` | [§G](#g-uploads) |
+| F10 Reports | `GET /verify/:code` | [§H](#h-verify) |
+| F15 Realtime | `WS /ws` | [§I](#i-realtime-channel) |
+| F16 Push | `POST /devices`, `DELETE /devices/:token` | [§J](#j-push-registration) |
+| F03, F05, F08–F12 | Their tables ride on `/sync` | [§F.III](#iii-synced-tables) |
 
 </dd></dl>
 
@@ -184,7 +184,7 @@ POST /sync/push { "mutations": [ { "table", "id", "op": "upsert" or "delete", "c
 | `plan_sheets` | F11 | |
 | `checklist_templates`, `checklist_template_items`, `checklist_runs`, `checklist_results` | F12 | One live result per `(runId, templateItemId)` |
 
-- Exact field lists: [site-log-be · 01-api §6.3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables). DTOs in `DataLayer/Models/Remote/` mirror them one to one.
+- Exact field lists: [site-log-be · 01-api §F.III](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables). DTOs in `DataLayer/Models/Remote/` mirror them one to one.
 
 </dd></dl>
 
@@ -268,7 +268,7 @@ GET /verify/K7M2QX9HTP      (no token)
 ```
 
 - Server: public, rate limited per IP, constant delay, never returns the file, a URL, the uid or coordinates.
-- App: print `projectRef` (first 8 of the project id, upper case) in the report header and the code under each photo; wording per [01-field-work §12.5](01-field-work.md#v-verification-code).
+- App: print `projectRef` (first 8 of the project id, upper case) in the report header and the code under each photo; wording per [01-field-work §G.V](01-field-work.md#v-verification-code).
 
 </dd></dl>
 
@@ -288,7 +288,7 @@ GET /verify/K7M2QX9HTP      (no token)
 | `jobID` = the `uploadId` from begin | Match on it; ignore unknown ids |
 | Close `4000` no auth · `4001` token · `4003` foreign session · `4008` too many sockets | `4001` → refresh token, reconnect; others → log |
 
-- Trust `jobCompleted` only if its `sha256` equals the local hash. Protocol and client rules: [02-upload-sync §10](02-upload-sync.md#d-realtime-progress-channel).
+- Trust `jobCompleted` only if its `sha256` equals the local hash. Protocol and client rules: [02-upload-sync §D](02-upload-sync.md#d-realtime-progress-channel).
 
 </dd></dl>
 
@@ -322,7 +322,7 @@ DELETE /devices/:token                                                   → { "
 | Tombstone retention | 90 days | `SyncConstants.tombstoneRetentionDays` |
 | WS auth timeout · max message | 5 s · 64 KiB | `RealtimeConstants.authTimeout` · `maxMessageBytes` |
 
-- A change to any of these is made in [site-log-be · 01-api §12](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#l-shared-constants) first, then on both sides.
+- A change to any of these is made in [site-log-be · 01-api §L](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#l-shared-constants) first, then on both sides.
 
 </dd></dl>
 
@@ -339,7 +339,7 @@ DELETE /devices/:token                                                   → { "
 
 <dl><dd>
 
-- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md); calls: [site-log-be · 01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team).
+- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md); calls: [site-log-be · 01-api §M](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team).
 
 | Client rule | Detail |
 |---|---|
