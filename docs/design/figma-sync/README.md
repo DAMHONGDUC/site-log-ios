@@ -52,7 +52,7 @@
 | 5 | Export 04 and 05 again (`f2a`, `f2b`; the local `out/` folder is not kept), build `builder.js` carrier, one `upload_assets` with all of them (26 + 29 + 1 = 56, under 60) | 1 |
 | 6 | Build 04 (26 small chunks, 2 calls) and 05 (29 chunks, 2 calls) with `src` = file 2's page 1 | 4 |
 | 7 | Remove the builder on both files; screenshot check of 04 and 05 | 2–3 |
-| 8 | Update the status in [00-design-plan §4](../00-design-plan.md#e-status-2026-11-17) and this log; put the file 2 page links in the README Design sections (iOS §4, Android §6), replacing "Not imported yet" | — |
+| 8 | Update the status in [00-design-plan §E](../00-design-plan.md#e-status-2026-11-17) and this log; put the file 2 page links in the README Design sections (iOS §4, Android §6), replacing "Not imported yet" | — |
 
 - About 15 calls. Do the builds first and the read-only checks last.
 - Any later change to the HTML pages makes the Figma copy stale: re-export the changed pages and rebuild them with `clear: true`.

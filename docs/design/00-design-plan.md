@@ -111,7 +111,7 @@
 - **Tokens:** `COLOR_TOKENS` (17 colours, light + dark) and `TYPE_TOKENS` (8 text styles on 4 sizes, 28 / 20 / 17 / 13, and 2 weights, 400 / 600,
   with SwiftUI and Compose mapping) in [html/tokens.js](html/tokens.js) are the single source; `DesignSystem` (iOS) and
   `:designsystem` (Android) mirror them.
-- **HTML pages** (one per Figma page, see §2): [1-foundations](html/1-foundations.html),
+- **HTML pages** (one per Figma page, see §C): [1-foundations](html/1-foundations.html),
   [2-ios](html/2-ios.html) (79 screens), [3-android](html/3-android.html) (the same 79 in Material 3),
   [4-flows](html/4-flows.html) (46 flows), [5-system-design](html/5-system-design.html) (28 components).
 
@@ -128,7 +128,7 @@
 | Page | HTML | Contents |
 |---|---|---|
 | 01 Foundations | [1-foundations.html](html/1-foundations.html) | App icon (iOS masters, Android adaptive layers and masks, Google Play), text styles for both platforms, colour tokens light + dark, spacing scale and layout constants |
-| 02 iOS | [2-ios.html](html/2-ios.html) | 79 screens in 13 groups (§3, the last is 6 states), iPhone 16 (393×852), plus 3 dark screens |
+| 02 iOS | [2-ios.html](html/2-ios.html) | 79 screens in 13 groups (§D, the last is 6 states), iPhone 16 (393×852), plus 3 dark screens |
 | 03 Android | [3-android.html](html/3-android.html) | The same 79 screens in Material 3, Android compact (412×917 dp), plus 3 dark screens |
 | 04 Flows | [4-flows.html](html/4-flows.html) | 46 flows drawn with the iOS screens, every screen in at least one: ringed control → arrow with the action → next screen |
 | 05 System design | [5-system-design.html](html/5-system-design.html) | 28 shared components (push notification, plan pin, checklist answer, camera controls, toast, passcode and thumbnail included), each with purpose, `DS…` name, properties (enum-like: `type` · `size` · `state` · slots, each with cases and a default), spec (pt / dp) and one variant row per `property.case`, iOS and Android side by side, drawn by the same CSS as the screens |
@@ -158,7 +158,7 @@
 | S10 | Uploads & diagnostics | Upload status screen, diagnostic bundle export | 04, 09, 10 | F04, F11, F13 |
 | S11 | Settings | Account, devices (BLE pairing), app lock (S4: Lock app + Lock after), set passcode (S5), storage cleanup, delete account | 06, 07, 08, 09 | F01, F10, F11, F12 |
 | S12 | Team and roles | Team list (T1), Team offline (T1o), invite (T2), member role and projects (T3), project members (T4), join from invite (T5), invite replaced (T5x), not a member (T6), Viewer read-only Home and issue (T7, T8), not allowed for your role (T8n), team activity (T9) | site-log-be 05 | F19 |
-| S13 | Notifications | Why turn them on (N1, first launch after sign-in), system prompt (N2), pushes on the lock screen (N3), notification settings with one switch per kind (N4), notifications off (N4o) | 18 · site-log-be 01-api §10 | F16 (kinds beyond uploads: F19) |
+| S13 | Notifications | Why turn them on (N1, first launch after sign-in), system prompt (N2), pushes on the lock screen (N3), notification settings with one switch per kind (N4), notifications off (N4o) | 18 · site-log-be 01-api §J | F16 (kinds beyond uploads: F19) |
 
 </dd></dl>
 

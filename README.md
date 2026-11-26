@@ -49,7 +49,7 @@
 | [04-reporting-security.md](docs/feature-docs/04-reporting-security.md) | 05 PDF and CSV export · 07 Security and audit log |
 | [05-platform.md](docs/feature-docs/05-platform.md) | Dev setup · 09 Diagnostics · Testing · 17 CI/CD · 18 Push and deep links · 19 Instruments |
 | [06-navigation.md](docs/feature-docs/06-navigation.md) | Navigation map: root states, tabs, every route, sheets and covers, deep links |
-| [00-design-plan.md](docs/design/00-design-plan.md) | Design principles, tokens, screen inventory; HTML pages and Figma links: [§4 Design](#d-design) |
+| [00-design-plan.md](docs/design/00-design-plan.md) | Design principles, tokens, screen inventory; HTML pages and Figma links: [§D Design](#d-design) |
 | [swiftui-rules.md](docs/swiftui-rules.md) | SwiftUI rules: small views, state, design tokens, strings |
 
 - Docs rule: content sits indented under its title. After editing any `.md`, run `python3 Tools/Docs/indent-md.py` (wraps sections in `<dl><dd>`; safe to re-run).
@@ -153,7 +153,7 @@ site-log-ios/
 ```
 
 - Dependencies: `App` → every package; `Presentation` → `DomainLayer`, `Core`, `DesignSystem`; `DataLayer` → `DomainLayer` + `PlatformKit` + `Core`; `PlatformKit` → `Core` only, never `DomainLayer`.
-- Layer rules: [00-overview §4](docs/feature-docs/00-overview.md#e-architecture).
+- Layer rules: [00-overview §E](docs/feature-docs/00-overview.md#e-architecture).
 
 </dd></dl>
 

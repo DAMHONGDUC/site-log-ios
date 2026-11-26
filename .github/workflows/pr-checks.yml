@@ -1,4 +1,4 @@
-# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §17.
+# Runs on every PR and every push to main. Spec: docs/feature-docs/05-platform.md §E.
 name: PR checks
 
 on:

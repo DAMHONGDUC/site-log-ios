@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Enforces the layer rules in docs/feature-docs/00-overview.md §4.2.
+# Enforces the layer rules in docs/feature-docs/00-overview.md §E.II.
 # Package dependencies already stop Domain and Core from using other layers; these rules cover the rest.
 set -euo pipefail
 
