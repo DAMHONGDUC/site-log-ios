@@ -12,14 +12,14 @@
 
 <dl><dd>
 
-1. [Getting started](#1-getting-started)
-2. [Docs map](#2-docs-map)
-3. [Repo layout](#3-repo-layout)
-4. [Design](#4-design)
+1. [Getting started](#a-getting-started)
+2. [Docs map](#b-docs-map)
+3. [Repo layout](#c-repo-layout)
+4. [Design](#d-design)
 
 </dd></dl>
 
-## 1. Getting started
+## A. Getting started
 
 <dl><dd>
 
@@ -30,11 +30,11 @@
 | 3 | `xcodegen generate` |
 | 4 | Open `SiteLog.xcodeproj`, run the `SiteLog` scheme (⌘R) on an iOS 18.6+ simulator; tests ⌘U |
 | 5 | `make` lists the commands; `make reset-xcode` when Xcode gets stuck |
-| 6 | Full tooling (VS Code, hot reload, format on save): [05-platform § Dev setup](docs/feature-docs/05-platform.md#dev-setup) |
+| 6 | Full tooling (VS Code, hot reload, format on save): [05-platform § Dev setup](docs/feature-docs/05-platform.md#b-dev-setup) |
 
 </dd></dl>
 
-## 2. Docs map
+## B. Docs map
 
 <dl><dd>
 
@@ -49,14 +49,14 @@
 | [04-reporting-security.md](docs/feature-docs/04-reporting-security.md) | 05 PDF and CSV export · 07 Security and audit log |
 | [05-platform.md](docs/feature-docs/05-platform.md) | Dev setup · 09 Diagnostics · Testing · 17 CI/CD · 18 Push and deep links · 19 Instruments |
 | [06-navigation.md](docs/feature-docs/06-navigation.md) | Navigation map: root states, tabs, every route, sheets and covers, deep links |
-| [00-design-plan.md](docs/design/00-design-plan.md) | Design principles, tokens, screen inventory; HTML pages and Figma links: [§4 Design](#4-design) |
+| [00-design-plan.md](docs/design/00-design-plan.md) | Design principles, tokens, screen inventory; HTML pages and Figma links: [§4 Design](#d-design) |
 | [swiftui-rules.md](docs/swiftui-rules.md) | SwiftUI rules: small views, state, design tokens, strings |
 
 - Docs rule: content sits indented under its title. After editing any `.md`, run `python3 Tools/Docs/indent-md.py` (wraps sections in `<dl><dd>`; safe to re-run).
 
 </dd></dl>
 
-## 3. Repo layout
+## C. Repo layout
 
 <dl><dd>
 
@@ -153,11 +153,11 @@ site-log-ios/
 ```
 
 - Dependencies: `App` → every package; `Presentation` → `DomainLayer`, `Core`, `DesignSystem`; `DataLayer` → `DomainLayer` + `PlatformKit` + `Core`; `PlatformKit` → `Core` only, never `DomainLayer`.
-- Layer rules: [00-overview §4](docs/feature-docs/00-overview.md#4-architecture).
+- Layer rules: [00-overview §4](docs/feature-docs/00-overview.md#e-architecture).
 
 </dd></dl>
 
-## 4. Design
+## D. Design
 
 <dl><dd>
 
