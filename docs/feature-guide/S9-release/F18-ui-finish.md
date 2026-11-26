@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#user-facing-text-and-localization) before applying it.
+- Code in this guide is a teaching example. Check current source and follow [F00 localization rules](../S0-foundation-access/F00-foundation.md#j-user-facing-text-and-localization) before applying it.
 
 - Sprint [S9](README.md) · 54h · skeleton guide — last feature; filled in when it starts.
 
@@ -12,25 +12,25 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [How to finish a screen](#how-to-finish-a-screen)
-4. [1. Components to Figma](#1-components-to-figma)
-5. [2. Access to Figma](#2-access-to-figma)
-6. [3. Projects to Figma](#3-projects-to-figma)
-7. [4. Capture and issues to Figma](#4-capture-and-issues-to-figma)
-8. [5. Markup and plans to Figma](#5-markup-and-plans-to-figma)
-9. [6. Checklists and reports to Figma](#6-checklists-and-reports-to-figma)
-10. [7. Sync and settings to Figma](#7-sync-and-settings-to-figma)
-11. [8. Dark mode, states, imagery](#8-dark-mode-states-imagery)
-12. [9. Accessibility re-check and submission](#9-accessibility-re-check-and-submission)
-13. [10. Optional — Snapshot tests](#10-optional--snapshot-tests)
-14. [11. Backend — in site-log-be](#11-backend--in-site-log-be)
-15. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [How to finish a screen](#c-how-to-finish-a-screen)
+4. [1. Components to Figma](#d-components-to-figma)
+5. [2. Access to Figma](#e-access-to-figma)
+6. [3. Projects to Figma](#f-projects-to-figma)
+7. [4. Capture and issues to Figma](#g-capture-and-issues-to-figma)
+8. [5. Markup and plans to Figma](#h-markup-and-plans-to-figma)
+9. [6. Checklists and reports to Figma](#i-checklists-and-reports-to-figma)
+10. [7. Sync and settings to Figma](#j-sync-and-settings-to-figma)
+11. [8. Dark mode, states, imagery](#k-dark-mode-states-imagery)
+12. [9. Accessibility re-check and submission](#l-accessibility-re-check-and-submission)
+13. [10. Optional — Snapshot tests](#m-optional--snapshot-tests)
+14. [11. Backend — in site-log-be](#n-backend--in-site-log-be)
+15. [Feature done](#o-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -44,17 +44,17 @@
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-components-to-figma) | UI | 6h | not start | Components to Figma |
-| [2](#2-access-to-figma) | UI | 3h | not start | Figma S1: access screens |
-| [3](#3-projects-to-figma) | UI | 6h | not start | Figma S2–S3: projects, sessions, rooms |
-| [4](#4-capture-and-issues-to-figma) | UI | 6h | not start | Figma S4–S5: camera, capture review, issues |
-| [5](#5-markup-and-plans-to-figma) | UI | 5h | not start | Figma S6–S7: markup, stamp, plans |
-| [6](#6-checklists-and-reports-to-figma) | UI | 6h | not start | Figma S8–S9: checklists, reports |
-| [7](#7-sync-and-settings-to-figma) | UI | 5h | not start | Figma S10–S11: sync, diagnostics, settings |
-| [8](#8-dark-mode-states-imagery) | UI | 5h | not start | Dark mode, empty/error/offline states, imagery |
-| [9](#9-accessibility-re-check-and-submission) | Release | 6h | not start | Accessibility re-check, listing, submission |
-| [10](#10-optional--snapshot-tests) | Tests | 6h | optional | Snapshot tests for `DSGallery` and every screen |
-| [11](#11-backend--in-site-log-be) | Backend | 6h | not start | site-log-be F18: production, purge, alarms, backups |
+| [1](#d-components-to-figma) | UI | 6h | not start | Components to Figma |
+| [2](#e-access-to-figma) | UI | 3h | not start | Figma S1: access screens |
+| [3](#f-projects-to-figma) | UI | 6h | not start | Figma S2–S3: projects, sessions, rooms |
+| [4](#g-capture-and-issues-to-figma) | UI | 6h | not start | Figma S4–S5: camera, capture review, issues |
+| [5](#h-markup-and-plans-to-figma) | UI | 5h | not start | Figma S6–S7: markup, stamp, plans |
+| [6](#i-checklists-and-reports-to-figma) | UI | 6h | not start | Figma S8–S9: checklists, reports |
+| [7](#j-sync-and-settings-to-figma) | UI | 5h | not start | Figma S10–S11: sync, diagnostics, settings |
+| [8](#k-dark-mode-states-imagery) | UI | 5h | not start | Dark mode, empty/error/offline states, imagery |
+| [9](#l-accessibility-re-check-and-submission) | Release | 6h | not start | Accessibility re-check, listing, submission |
+| [10](#m-optional--snapshot-tests) | Tests | 6h | optional | Snapshot tests for `DSGallery` and every screen |
+| [11](#n-backend--in-site-log-be) | Backend | 6h | not start | site-log-be F18: production, purge, alarms, backups |
 
 ```mermaid
 flowchart LR
@@ -77,7 +77,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -97,7 +97,7 @@ fastlane/Fastfile                # 9: release lane waits for processing
 
 </dd></dl>
 
-## How to finish a screen
+## C. How to finish a screen
 
 <dl><dd>
 
@@ -111,11 +111,11 @@ fastlane/Fastfile                # 9: release lane waits for processing
 
 </dd></dl>
 
-## 1. Components to Figma
+## D. Components to Figma
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -129,7 +129,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -146,11 +146,11 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Access to Figma
+## E. Access to Figma
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -164,7 +164,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -181,11 +181,11 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Projects to Figma
+## F. Projects to Figma
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -198,7 +198,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -215,11 +215,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. Capture and issues to Figma
+## G. Capture and issues to Figma
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -232,7 +232,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -249,11 +249,11 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Markup and plans to Figma
+## H. Markup and plans to Figma
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -266,7 +266,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -283,11 +283,11 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Checklists and reports to Figma
+## I. Checklists and reports to Figma
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -300,7 +300,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -317,11 +317,11 @@ flowchart LR
 
 </dd></dl>
 
-## 7. Sync and settings to Figma
+## J. Sync and settings to Figma
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -334,7 +334,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -351,11 +351,11 @@ flowchart LR
 
 </dd></dl>
 
-## 8. Dark mode, states, imagery
+## K. Dark mode, states, imagery
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -368,7 +368,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -385,11 +385,11 @@ flowchart LR
 
 </dd></dl>
 
-## 9. Accessibility re-check and submission
+## L. Accessibility re-check and submission
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -406,7 +406,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -434,16 +434,16 @@ flowchart LR
 
 </dd></dl>
 
-## 10. Optional — Snapshot tests
+## M. Optional — Snapshot tests
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** guard the finished UI against visual regressions; optional, last.
-- **Library:** [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) 1.x ([D06](../../feature-docs/00-overview.md#d06--test-libraries)).
+- **Library:** [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) 1.x ([D06](../../feature-docs/00-overview.md#vi-d06--test-libraries)).
 
 | Action | File | Holds |
 |---|---|---|
@@ -458,7 +458,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -486,17 +486,17 @@ flowchart LR
 
 </dd></dl>
 
-## 11. Backend — in site-log-be
+## N. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the App Store build talks to production: separate data, watched, backed up.
 - **Built in:** [F18 Production](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S9-release/F18-production.md) — same sprint, separate repository; nothing to write in this repo.
-- **API this feature uses:** [§1 Where it lives](../../feature-docs/03-backend.md#1-where-it-lives).
+- **API this feature uses:** [§1 Where it lives](../../feature-docs/03-backend.md#a-where-it-lives).
 - **Run it locally:** [local testing with iOS](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md).
 
 | Backend piece | The app | Check from the app |
@@ -517,7 +517,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## O. Feature done
 
 <dl><dd>
 
