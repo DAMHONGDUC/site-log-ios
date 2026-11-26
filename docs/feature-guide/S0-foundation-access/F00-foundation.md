@@ -10,21 +10,21 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [0. Entry point (done)](#0-entry-point-done)
-4. [1. Layer packages, Factory DI, AppClock](#1-layer-packages-factory-di-appclock)
-5. [2. Fastlane test lane, PR checks](#2-fastlane-test-lane-pr-checks)
-6. [3. CI guards](#3-ci-guards)
-7. [4. DesignSystem tests](#4-designsystem-tests)
-8. [5. Backend — in site-log-be](#5-backend--in-site-log-be)
-9. [6. Backend URL per build configuration](#6-backend-url-per-build-configuration)
-10. [User-facing text and localization](#user-facing-text-and-localization)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [0. Entry point (done)](#c-entry-point-done)
+4. [1. Layer packages, Factory DI, AppClock](#d-layer-packages-factory-di-appclock)
+5. [2. Fastlane test lane, PR checks](#e-fastlane-test-lane-pr-checks)
+6. [3. CI guards](#f-ci-guards)
+7. [4. DesignSystem tests](#g-designsystem-tests)
+8. [5. Backend — in site-log-be](#h-backend--in-site-log-be)
+9. [6. Backend URL per build configuration](#i-backend-url-per-build-configuration)
+10. [User-facing text and localization](#j-user-facing-text-and-localization)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -39,12 +39,12 @@
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
 | 0 | Tooling | 8h | done | Xcode project, XcodeGen, SwiftLint, hot reload, entry point |
-| [1](#1-layer-packages-factory-di-appclock) | Architecture | 6h | done | Layer packages, Factory DI, `AppClock`, test libraries |
-| [2](#2-fastlane-test-lane-pr-checks) | CI | 5h | done | Fastlane `test` lane, GitHub Actions PR checks |
-| [3](#3-ci-guards) | CI | 4h | done | CI guards: no `print(`, layer rules, secret scan, strict build |
-| [4](#4-designsystem-tests) | Tests | 3h | done | Hex test, `DSGallery` |
-| [5](#5-backend--in-site-log-be) | Backend | 11h | not start | site-log-be S0: setup, API skeleton, AWS staging |
-| [6](#6-backend-url-per-build-configuration) | Config | 1h | not start | Backend base URL per build configuration, local-network ATS |
+| [1](#d-layer-packages-factory-di-appclock) | Architecture | 6h | done | Layer packages, Factory DI, `AppClock`, test libraries |
+| [2](#e-fastlane-test-lane-pr-checks) | CI | 5h | done | Fastlane `test` lane, GitHub Actions PR checks |
+| [3](#f-ci-guards) | CI | 4h | done | CI guards: no `print(`, layer rules, secret scan, strict build |
+| [4](#g-designsystem-tests) | Tests | 3h | done | Hex test, `DSGallery` |
+| [5](#h-backend--in-site-log-be) | Backend | 11h | not start | site-log-be S0: setup, API skeleton, AWS staging |
+| [6](#i-backend-url-per-build-configuration) | Config | 1h | not start | Backend base URL per build configuration, local-network ATS |
 
 - Order: step 1 first (every feature needs DI). F01 can start right after step 1; steps 2–6 any time in S0.
 - Contract, Local and Sync steps do not apply: F00 builds the ground the features stand on.
@@ -63,7 +63,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -100,11 +100,11 @@ site-log-ios/
 
 </dd></dl>
 
-## 0. Entry point (done)
+## C. Entry point (done)
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -123,7 +123,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -141,11 +141,11 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Layer packages, Factory DI, AppClock
+## D. Layer packages, Factory DI, AppClock
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -173,12 +173,12 @@ flowchart TD
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
-- **Why packages:** [D09](../../feature-docs/00-overview.md#d09--layers-as-local-swift-packages), [D10](../../feature-docs/00-overview.md#d10--infrastructure-as-a-library-package).
-- **Why:** [D01](../../feature-docs/00-overview.md#d01--factory-for-dependency-injection), [D06](../../feature-docs/00-overview.md#d06--test-libraries).
+- **Why packages:** [D09](../../feature-docs/00-overview.md#ix-d09--layers-as-local-swift-packages), [D10](../../feature-docs/00-overview.md#x-d10--infrastructure-as-a-library-package).
+- **Why:** [D01](../../feature-docs/00-overview.md#i-d01--factory-for-dependency-injection), [D06](../../feature-docs/00-overview.md#vi-d06--test-libraries).
 
 <details open>
 <summary><strong>1.1 project.yml — add libraries</strong></summary>
@@ -356,7 +356,7 @@ flowchart TD
 <summary><strong>1.2 Layer packages</strong></summary>
 <dl><dd>
 
-- Each layer is a local Swift package in `Packages/` ([00-overview §4](../../feature-docs/00-overview.md#4-architecture)); the app target keeps only `App/` and `Presentation/`.
+- Each layer is a local Swift package in `Packages/` ([00-overview §4](../../feature-docs/00-overview.md#e-architecture)); the app target keeps only `App/` and `Presentation/`.
 - The package graph is the dependency rule: `DataLayer` → `DomainLayer` + `PlatformKit` + `Core`; `PlatformKit` → `Core`; `DomainLayer` and `Core` depend on nothing.
 
 | Rule | Why |
@@ -1117,11 +1117,11 @@ struct CoreDITests {
 
 </dd></dl>
 
-## 2. Fastlane test lane, PR checks
+## E. Fastlane test lane, PR checks
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1144,11 +1144,11 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
-- **Spec:** [05 §17](../../feature-docs/05-platform.md#17-cicd-and-testflight).
+- **Spec:** [05 §17](../../feature-docs/05-platform.md#e-cicd-and-testflight).
 
 ![CI/CD pipeline: guards and lint, then build, then fastlane test; a v* tag runs fastlane beta](../../images/ci-cd-pipeline.svg)
 
@@ -1517,11 +1517,11 @@ jobs:
 
 </dd></dl>
 
-## 3. CI guards
+## F. CI guards
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1543,7 +1543,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1929,11 +1929,11 @@ jobs:
 
 </dd></dl>
 
-## 4. DesignSystem tests
+## G. DesignSystem tests
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1954,7 +1954,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -2176,11 +2176,11 @@ public struct DSGallery: View {
 
 </dd></dl>
 
-## 5. Backend — in site-log-be
+## H. Backend — in site-log-be
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -2192,7 +2192,7 @@ public struct DSGallery: View {
 | Backend piece | The app | Check from the app |
 |---|---|---|
 | `GET /health` | Reachability; the `Date` header feeds the trusted clock | Safari on the iPhone opens `https://api-staging.<domain>/health` → `{"status":"ok"}` |
-| Error contract `{ "error": { "code", "message" } }` | `HTTPClient` maps status codes ([03-backend §3](../../feature-docs/03-backend.md#3-errors-and-retries)) | — |
+| Error contract `{ "error": { "code", "message" } }` | `HTTPClient` maps status codes ([03-backend §3](../../feature-docs/03-backend.md#c-errors-and-retries)) | — |
 | Staging on AWS (EC2, RDS, S3) | Debug and TestFlight builds point at it (step 6) | — |
 
 ```mermaid
@@ -2207,16 +2207,16 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend URL per build configuration
+## I. Backend URL per build configuration
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** each build configuration knows its backend; Debug can reach a backend running on the Mac.
-- **Spec:** [03-backend §1](../../feature-docs/03-backend.md#1-where-it-lives), [§12](../../feature-docs/03-backend.md#12-testing-against-a-local-backend)
+- **Spec:** [03-backend §1](../../feature-docs/03-backend.md#a-where-it-lives), [§12](../../feature-docs/03-backend.md#l-testing-against-a-local-backend)
 - Skeleton step: full code is added when this step starts.
 
 | Action | File | Holds |
@@ -2236,7 +2236,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -2248,7 +2248,7 @@ flowchart LR
 
 </dd></dl>
 
-## User-facing text and localization
+## J. User-facing text and localization
 
 <dl><dd>
 
@@ -2263,7 +2263,7 @@ flowchart LR
 - `project.yml` already turns on string extraction and generated catalog symbols.
 - Keep the catalog in this folder: translators never search feature code.
 
-### Full-form alert
+### I. Full-form alert
 
 <dl><dd>
 
@@ -2310,7 +2310,7 @@ The strings above are localization keys. Add each key and its translated value t
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

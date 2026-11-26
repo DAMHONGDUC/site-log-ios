@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S0](README.md) · 16h · access feature guide. Compare every code example with the current implementation before applying it; the repository is the source of truth.
-- Follow [F00 localization rules](F00-foundation.md#user-facing-text-and-localization) for user-facing text.
+- Follow [F00 localization rules](F00-foundation.md#j-user-facing-text-and-localization) for user-facing text.
 
 </dd></dl>
 
@@ -11,24 +11,24 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Domain — access types and use cases](#1-domain--access-types-and-use-cases)
-4. [2. Fake data — access data sources in memory](#2-fake-data--access-data-sources-in-memory)
-5. [3. View models — wire the access screens](#3-view-models--wire-the-access-screens)
-6. [4. Local — Keychain and Face ID inside the data sources](#4-local--keychain-and-face-id-inside-the-data-sources)
-7. [Tests (after the feature works)](#tests-after-the-feature-works)
-8. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Domain — access types and use cases](#c-domain--access-types-and-use-cases)
+4. [2. Fake data — access data sources in memory](#d-fake-data--access-data-sources-in-memory)
+5. [3. View models — wire the access screens](#e-view-models--wire-the-access-screens)
+6. [4. Local — Keychain and Face ID inside the data sources](#f-local--keychain-and-face-id-inside-the-data-sources)
+7. [Tests (after the feature works)](#g-tests-after-the-feature-works)
+8. [Feature done](#h-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** A2 sign in, A1 Face ID lock, A3 passcode, privacy overlay, re-lock after *Lock after*, S4 app lock and S5 set passcode — on the real `AccessRepositoryImpl` from the start; its data sources hold in-memory values first, Keychain + Face ID in step 4.
 - **Demo:** first launch → Continue offline → tabs; lock on → Face ID or passcode; back after *Lock after* → locked again.
-- **Spec:** [07.2 App lock](../../feature-docs/04-reporting-security.md#072-app-lock); mockups: Access board, S4, S5.
+- **Spec:** [07.2 App lock](../../feature-docs/04-reporting-security.md#ii-app-lock); mockups: Access board, S4, S5.
 - **Starts from:** F00 step 1 (Factory, `AppClock`) and the skeleton screens in `Presentation/Access/`, `Settings/AppLock/`, `Settings/SetPasscode/`.
 - **No fake repository:** step 2 writes the real repository over data sources that hold in-memory values; step 4 swaps the data sources' insides, never a type. Test doubles live only in test targets.
 - **Device only:** app lock never leaves the phone, so Contract, Backend and Sync are `—`.
@@ -37,10 +37,10 @@
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-domain--access-types-and-use-cases) | Domain | 1h | done | `AccessSetting`, `PasscodeCheck`, `AccessError`, `AccessRepository`, use cases |
-| [2](#2-fake-data--access-data-sources-in-memory) | Fake data | 2h | done | Real `AccessRepositoryImpl` over in-memory data sources, registrations, dev menu seed / delete |
-| [3](#3-view-models--wire-the-access-screens) | View models | 5h | in progress | `RootViewModel` + one view model per screen, wired into the skeleton |
-| [4](#4-local--keychain-and-face-id-inside-the-data-sources) | Local | 8h | not start | Keychain, `UserDefaults`, Face ID inside the data sources |
+| [1](#c-domain--access-types-and-use-cases) | Domain | 1h | done | `AccessSetting`, `PasscodeCheck`, `AccessError`, `AccessRepository`, use cases |
+| [2](#d-fake-data--access-data-sources-in-memory) | Fake data | 2h | done | Real `AccessRepositoryImpl` over in-memory data sources, registrations, dev menu seed / delete |
+| [3](#e-view-models--wire-the-access-screens) | View models | 5h | in progress | `RootViewModel` + one view model per screen, wired into the skeleton |
+| [4](#f-local--keychain-and-face-id-inside-the-data-sources) | Local | 8h | not start | Keychain, `UserDefaults`, Face ID inside the data sources |
 | — | Contract · Backend · Sync | — | — | Device only |
 
 ```mermaid
@@ -72,7 +72,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -102,11 +102,11 @@ SiteLog/
 
 </dd></dl>
 
-## 1. Domain — access types and use cases
+## C. Domain — access types and use cases
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -130,7 +130,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -536,11 +536,11 @@ public struct UnlockWithBiometricsUseCase: Sendable {
 
 </dd></dl>
 
-## 2. Fake data — access data sources in memory
+## D. Fake data — access data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -573,7 +573,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1419,11 +1419,11 @@ final class DevMenuViewModel {
 
 </dd></dl>
 
-## 3. View models — wire the access screens
+## E. View models — wire the access screens
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1451,7 +1451,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -2812,16 +2812,16 @@ final class SetPasscodeViewModel {
 
 </dd></dl>
 
-## 4. Local — Keychain and Face ID inside the data sources
+## F. Local — Keychain and Face ID inside the data sources
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the two data source `Impl`s keep their type and methods; their insides move to Keychain, `UserDefaults` and Face ID. The repository, use cases, view models and screens do not change.
-- **Spec:** [07.2](../../feature-docs/04-reporting-security.md#072-app-lock)
+- **Spec:** [07.2](../../feature-docs/04-reporting-security.md#ii-app-lock)
 
 | Action | File | Holds |
 |---|---|---|
@@ -2846,7 +2846,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -2858,7 +2858,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Done when
+#### 3. Done when
 
 <dl><dd>
 
@@ -2869,7 +2869,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## G. Tests (after the feature works)
 
 <dl><dd>
 
@@ -3027,7 +3027,7 @@ struct PasscodeUnlockViewModelTests {
 
 </dd></dl>
 
-## Feature done
+## H. Feature done
 
 <dl><dd>
 
