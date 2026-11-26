@@ -14,15 +14,15 @@
 
 <dl><dd>
 
-- [05 PDF and spreadsheet export](#05-pdf-and-spreadsheet-export) — sections, rendering, spreadsheet
-- [07 Security and audit log](#07-security-and-audit-log)
-- [Beginner terms](#beginner-terms) — at rest, app lock, audit log, leaks and secrets
+- [05 PDF and spreadsheet export](#b-pdf-and-spreadsheet-export) — sections, rendering, spreadsheet
+- [07 Security and audit log](#c-security-and-audit-log)
+- [Beginner terms](#a-beginner-terms) — at rest, app lock, audit log, leaks and secrets
 
 ---
 
 </dd></dl>
 
-## Beginner terms
+## A. Beginner terms
 
 <dl><dd>
 
@@ -34,7 +34,7 @@
 
 </dd></dl>
 
-## 05. PDF and spreadsheet export
+## B. PDF and spreadsheet export
 
 <dl><dd>
 
@@ -51,7 +51,7 @@ network — never truncated, never missing images, never crashing on page 38 of 
 | Grouping by location or by assignee (a parameter, not a second code path) | |
 | PDF + CSV/XLSX via Files / `UIActivityViewController` | |
 
-### 05.1 Sections
+### I. Sections
 
 <dl><dd>
 
@@ -59,9 +59,9 @@ network — never truncated, never missing images, never crashing on page 38 of 
 |---|---|
 | Cover — project, client, dates, surveyor, logo | Project + `ReportBranding` |
 | Summary — counts by severity, floor, assignee | Issues |
-| Plan pin maps, one page per sheet | [11](01-field-work.md#11-floor-plans-and-issue-pins) |
-| Checklist results per location | [13](01-field-work.md#13-checklist-templates) |
-| Issue detail, before/after pairs, stale issues | [03](01-field-work.md#03-issues-and-before-after-pairing), [12](01-field-work.md#12-annotation-and-verifiable-stamps) |
+| Plan pin maps, one page per sheet | [11](01-field-work.md#f-floor-plans-and-issue-pins) |
+| Checklist results per location | [13](01-field-work.md#h-checklist-templates) |
+| Issue detail, before/after pairs, stale issues | [03](01-field-work.md#d-issues-and-before-after-pairing), [12](01-field-work.md#g-annotation-and-verifiable-stamps) |
 | Signatures | `PencilKit` PNG + `signedAt`, `signerName`, `signerRole` per party |
 
 ```swift
@@ -79,7 +79,7 @@ struct ReportBranding: Codable, Sendable {
 
 </dd></dl>
 
-### 05.2 Rendering
+### II. Rendering
 
 <dl><dd>
 
@@ -162,7 +162,7 @@ enum ReportConstants {
 
 </dd></dl>
 
-## 07. Security and audit log
+## C. Security and audit log
 
 <dl><dd>
 
@@ -171,7 +171,7 @@ enum ReportConstants {
 **Goal:** media and reports are unreadable if the device is lost, unmodifiable without a trace, and
 never leaked into logs or analytics.
 
-### 07.1 At rest
+### I. At rest
 
 <dl><dd>
 
@@ -192,7 +192,7 @@ never leaked into logs or analytics.
 
 </dd></dl>
 
-### 07.2 App lock
+### II. App lock
 
 <dl><dd>
 
@@ -229,7 +229,7 @@ never leaked into logs or analytics.
 
 </dd></dl>
 
-### 07.3 Audit log
+### III. Audit log
 
 <dl><dd>
 
@@ -255,7 +255,7 @@ struct AuditEntry: Codable, Sendable {
 
 </dd></dl>
 
-### 07.4 Leaks and secrets
+### IV. Leaks and secrets
 
 <dl><dd>
 

@@ -8,10 +8,10 @@
 
 | Path | Carries | Spec |
 |---|---|---|
-| HTTPS presigned PUT | Bytes | [04](#04-upload-engine) |
-| Delta sync | Metadata | [08](#08-auth-and-sync) |
-| WebSocket | Server-side job state | [10](#10-realtime-progress-channel) |
-| BLE | Measuring tools only | [06](01-field-work.md#06-devicelink-ble-measuring-tools) |
+| HTTPS presigned PUT | Bytes | [04](#b-upload-engine) |
+| Delta sync | Metadata | [08](#c-auth-and-sync) |
+| WebSocket | Server-side job state | [10](#d-realtime-progress-channel) |
+| BLE | Measuring tools only | [06](01-field-work.md#e-devicelink-ble-measuring-tools) |
 
 > Code blocks below are contract sketches, not standalone Swift files; referenced records are defined by the target data model.
 
@@ -21,16 +21,16 @@
 
 <dl><dd>
 
-- [04 Upload engine](#04-upload-engine) — boundary, protocol, background constraints, state machine, policy
-- [08 Auth and sync](#08-auth-and-sync) — offline-first and auth, protocol, client engine
-- [10 Realtime progress channel](#10-realtime-progress-channel)
-- [Beginner terms](#beginner-terms)
+- [04 Upload engine](#b-upload-engine) — boundary, protocol, background constraints, state machine, policy
+- [08 Auth and sync](#c-auth-and-sync) — offline-first and auth, protocol, client engine
+- [10 Realtime progress channel](#d-realtime-progress-channel)
+- [Beginner terms](#a-beginner-terms)
 
 ---
 
 </dd></dl>
 
-## Beginner terms
+## A. Beginner terms
 
 <dl><dd>
 
@@ -41,16 +41,16 @@
 
 </dd></dl>
 
-## 04. Upload engine
+## B. Upload engine
 
 <dl><dd>
 
-- Module: `Packages/PlatformKit/Sources/PlatformKit/UploadKit` — standalone, uses nothing else from SiteLog ([D02](00-overview.md#d02--hand-written-upload-engine))
+- Module: `Packages/PlatformKit/Sources/PlatformKit/UploadKit` — standalone, uses nothing else from SiteLog ([D02](00-overview.md#ii-d02--hand-written-upload-engine))
 
 **Goal:** move 150–250 files and several GB to S3, surviving network loss, suspension, termination,
 reboot and presigned-URL expiry.
 
-### 04.1 Boundary
+### I. Boundary
 
 <dl><dd>
 
@@ -74,11 +74,11 @@ public protocol UploadStore: Sendable {
 
 </dd></dl>
 
-### 04.2 Protocol
+### II. Protocol
 
 <dl><dd>
 
-- The backend never touches bytes. Endpoints: [03-backend.md §7](03-backend.md#7-uploads).
+- The backend never touches bytes. Endpoints: [03-backend.md §7](03-backend.md#g-uploads).
 
 | Step | Call | Returns |
 |---|---|---|
@@ -94,7 +94,7 @@ public protocol UploadStore: Sendable {
 
 </dd></dl>
 
-### 04.3 iOS background constraints
+### III. iOS background constraints
 
 <dl><dd>
 
@@ -116,11 +116,11 @@ public protocol UploadStore: Sendable {
 | Alive | Missing | Cancel and log |
 | Missing | `uploading` | Reset to `pending` |
 
-- A [realtime](#10-realtime-progress-channel) `snapshot` adds server state; jobs only move forward.
+- A [realtime](#d-realtime-progress-channel) `snapshot` adds server state; jobs only move forward.
 
 </dd></dl>
 
-### 04.4 State machine
+### IV. State machine
 
 <dl><dd>
 
@@ -172,17 +172,17 @@ public struct UploadStateMachine {
 
 </dd></dl>
 
-### 04.5 Policy
+### V. Policy
 
 <dl><dd>
 
 | Policy | Detail |
 |---|---|
-| Priority queue | Host-supplied priority ([03](01-field-work.md#03-issues-and-before-after-pairing)); plans low; stamped derivatives never upload |
+| Priority queue | Host-supplied priority ([03](01-field-work.md#d-issues-and-before-after-pairing)); plans low; stamped derivatives never upload |
 | WiFi-only | `allowsCellularAccess = false`, on by default |
 | Dedupe | Same `sha256` in a project → skip, reuse the existing `remoteKey` |
 | Concurrency | 3 jobs, 4 connections per host — more times out together on weak networks |
-| Local files | Never auto-deleted; cleanup is user-initiated and `synced`-only ([09](05-platform.md#09-diagnostics-and-observability)) |
+| Local files | Never auto-deleted; cleanup is user-initiated and `synced`-only ([09](05-platform.md#c-diagnostics-and-observability)) |
 | Logging | `{jobID, part n/N, bytes, elapsedMs, attempt, status, reason}`; never presigned URLs |
 
 ```swift
@@ -237,11 +237,11 @@ public enum UploadConstants {
 
 </dd></dl>
 
-## 08. Auth and sync
+## C. Auth and sync
 
 <dl><dd>
 
-- Modules: `SiteLog/Presentation/Sync`, `DataLayer` (sync engine), `Packages/PlatformKit/Sources/PlatformKit/Networking` ([D03](00-overview.md#d03--node--postgresql-backend-hand-written-sync))
+- Modules: `SiteLog/Presentation/Sync`, `DataLayer` (sync engine), `Packages/PlatformKit/Sources/PlatformKit/Networking` ([D03](00-overview.md#iii-d03--node--postgresql-backend-hand-written-sync))
 
 **Goal:** sign in once, work fully offline, sync all metadata across devices over a hand-written
 delta protocol.
@@ -259,9 +259,9 @@ delta protocol.
   propagation (tombstones), listener fan-out (`pg_notify`).
 - **Remote media:** a pulled `Capture` carries its object key → presigned GET → shown with
   [Kingfisher](https://github.com/onevcat/Kingfisher) (downsampled, disk-cached, cache key without
-  the query string). Local originals always read from disk ([D05](00-overview.md#d05--kingfisher-for-remote-images)).
+  the query string). Local originals always read from disk ([D05](00-overview.md#v-d05--kingfisher-for-remote-images)).
 
-### 08.1 Offline-first and auth
+### I. Offline-first and auth
 
 <dl><dd>
 
@@ -274,7 +274,7 @@ delta protocol.
 
 </dd></dl>
 
-### 08.2 Protocol
+### II. Protocol
 
 <dl><dd>
 
@@ -286,7 +286,7 @@ POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
 
 - **Revisions, not timestamps:** each row has a server-assigned `rev` from a per-user counter
   incremented in the write transaction, so it is gap-free and commit-ordered
-  ([03-backend.md §6](03-backend.md#6-sync)).
+  ([03-backend.md §6](03-backend.md#f-sync)).
 - Conflicts: `captures`, `issue_captures` insert-only (UUIDs cannot conflict); everything else LWW on
   `clientUpdatedAt`, tie-broken by `id`; `checklist_results` per `(run, item)`;
   **`sessions.state` monotonic** (`draft < active < closed < exported`) so an offline device cannot
@@ -299,7 +299,7 @@ POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
 
 </dd></dl>
 
-### 08.3 Client engine
+### III. Client engine
 
 <dl><dd>
 
@@ -362,11 +362,11 @@ enum SyncConstants {
 
 </dd></dl>
 
-## 10. Realtime progress channel
+## D. Realtime progress channel
 
 <dl><dd>
 
-- Module: `Packages/PlatformKit/Sources/PlatformKit/Realtime` ([D04](00-overview.md#d04--websocket-realtime-channel))
+- Module: `Packages/PlatformKit/Sources/PlatformKit/Realtime` ([D04](00-overview.md#iv-d04--websocket-realtime-channel))
 
 **Goal:** learn what the server knows first (assembly done, hash checked, mismatch) without polling 243 jobs.
 

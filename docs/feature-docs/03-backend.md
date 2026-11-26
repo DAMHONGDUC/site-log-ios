@@ -3,7 +3,7 @@
 <dl><dd>
 
 - What the app calls on the backend, what it sends and gets back, how each call works on the server, and what the app must do with the answer.
-- The backend lives in its own repository: [site-log-be](https://github.com/DAMHONGDUC/site-log-be). Full contract with every field and example: [site-log-be · 01-api](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md). Server internals, AWS and the backend guides: [site-log-be docs](https://github.com/DAMHONGDUC/site-log-be/blob/main/README.md#docs).
+- The backend lives in its own repository: [site-log-be](https://github.com/DAMHONGDUC/site-log-be). Full contract with every field and example: [site-log-be · 01-api](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md). Server internals, AWS and the backend guides: [site-log-be docs](https://github.com/DAMHONGDUC/site-log-be/blob/main/README.md#c-docs).
 - Client side of uploads, sync and realtime: [02-upload-sync.md](02-upload-sync.md).
 
 </dd></dl>
@@ -12,23 +12,23 @@
 
 <dl><dd>
 
-1. [Where it lives](#1-where-it-lives)
-2. [Calling the API](#2-calling-the-api)
-3. [Errors and retries](#3-errors-and-retries)
-4. [Endpoints by feature](#4-endpoints-by-feature)
-5. [Auth and account](#5-auth-and-account)
-6. [Sync](#6-sync)
-7. [Uploads](#7-uploads)
-8. [Verify](#8-verify)
-9. [Realtime channel](#9-realtime-channel)
-10. [Push registration](#10-push-registration)
-11. [Shared constants](#11-shared-constants)
-12. [Testing against a local backend](#12-testing-against-a-local-backend)
-13. [Team and roles](#13-team-and-roles)
+1. [Where it lives](#a-where-it-lives)
+2. [Calling the API](#b-calling-the-api)
+3. [Errors and retries](#c-errors-and-retries)
+4. [Endpoints by feature](#d-endpoints-by-feature)
+5. [Auth and account](#e-auth-and-account)
+6. [Sync](#f-sync)
+7. [Uploads](#g-uploads)
+8. [Verify](#h-verify)
+9. [Realtime channel](#i-realtime-channel)
+10. [Push registration](#j-push-registration)
+11. [Shared constants](#k-shared-constants)
+12. [Testing against a local backend](#l-testing-against-a-local-backend)
+13. [Team and roles](#m-team-and-roles)
 
 </dd></dl>
 
-## 1. Where it lives
+## A. Where it lives
 
 <dl><dd>
 
@@ -52,7 +52,7 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Calling the API
+## B. Calling the API
 
 <dl><dd>
 
@@ -71,7 +71,7 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Errors and retries
+## C. Errors and retries
 
 <dl><dd>
 
@@ -91,25 +91,25 @@ flowchart LR
 
 </dd></dl>
 
-## 4. Endpoints by feature
+## D. Endpoints by feature
 
 <dl><dd>
 
 | Feature | Call | Section |
 |---|---|---|
-| F00 | `GET /health` | [§1](#1-where-it-lives) (clock, reachability) |
-| F02 Auth | `DELETE /account` | [§5](#5-auth-and-account) |
-| F04 Sync | `POST /sync/pull`, `POST /sync/push` | [§6](#6-sync) |
-| F06 Upload | `POST /uploads`, `POST /uploads/:id/complete`, `DELETE /uploads/:id`, `POST /media/urls` | [§7](#7-uploads) |
-| F07 Resumable upload | Multipart answer of `POST /uploads`, `POST /uploads/:id/parts/refresh` | [§7](#7-uploads) |
-| F10 Reports | `GET /verify/:code` | [§8](#8-verify) |
-| F15 Realtime | `WS /ws` | [§9](#9-realtime-channel) |
-| F16 Push | `POST /devices`, `DELETE /devices/:token` | [§10](#10-push-registration) |
-| F03, F05, F08–F12 | Their tables ride on `/sync` | [§6.3](#63-synced-tables) |
+| F00 | `GET /health` | [§1](#a-where-it-lives) (clock, reachability) |
+| F02 Auth | `DELETE /account` | [§5](#e-auth-and-account) |
+| F04 Sync | `POST /sync/pull`, `POST /sync/push` | [§6](#f-sync) |
+| F06 Upload | `POST /uploads`, `POST /uploads/:id/complete`, `DELETE /uploads/:id`, `POST /media/urls` | [§7](#g-uploads) |
+| F07 Resumable upload | Multipart answer of `POST /uploads`, `POST /uploads/:id/parts/refresh` | [§7](#g-uploads) |
+| F10 Reports | `GET /verify/:code` | [§8](#h-verify) |
+| F15 Realtime | `WS /ws` | [§9](#i-realtime-channel) |
+| F16 Push | `POST /devices`, `DELETE /devices/:token` | [§10](#j-push-registration) |
+| F03, F05, F08–F12 | Their tables ride on `/sync` | [§6.3](#iii-synced-tables) |
 
 </dd></dl>
 
-## 5. Auth and account
+## E. Auth and account
 
 <dl><dd>
 
@@ -128,11 +128,11 @@ DELETE /account
 
 </dd></dl>
 
-## 6. Sync
+## F. Sync
 
 <dl><dd>
 
-### 6.1 Pull
+### I. Pull
 
 <dl><dd>
 
@@ -151,7 +151,7 @@ POST /sync/pull { "since": <nextRev of last pull, 0 at first>, "limit": 500 }
 
 </dd></dl>
 
-### 6.2 Push
+### II. Push
 
 <dl><dd>
 
@@ -170,7 +170,7 @@ POST /sync/push { "mutations": [ { "table", "id", "op": "upsert" or "delete", "c
 
 </dd></dl>
 
-### 6.3 Synced tables
+### III. Synced tables
 
 <dl><dd>
 
@@ -184,17 +184,17 @@ POST /sync/push { "mutations": [ { "table", "id", "op": "upsert" or "delete", "c
 | `plan_sheets` | F11 | |
 | `checklist_templates`, `checklist_template_items`, `checklist_runs`, `checklist_results` | F12 | One live result per `(runId, templateItemId)` |
 
-- Exact field lists: [site-log-be · 01-api §6.3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#63-synced-tables). DTOs in `DataLayer/Models/Remote/` mirror them one to one.
+- Exact field lists: [site-log-be · 01-api §6.3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables). DTOs in `DataLayer/Models/Remote/` mirror them one to one.
 
 </dd></dl>
 
 </dd></dl>
 
-## 7. Uploads
+## G. Uploads
 
 <dl><dd>
 
-### 7.1 Keys
+### I. Keys
 
 <dl><dd>
 
@@ -208,7 +208,7 @@ POST /sync/push { "mutations": [ { "table", "id", "op": "upsert" or "delete", "c
 
 </dd></dl>
 
-### 7.2 Begin and PUT
+### II. Begin and PUT
 
 <dl><dd>
 
@@ -226,7 +226,7 @@ POST /uploads { "key", "byteSize", "contentType", "sha256" }
 
 </dd></dl>
 
-### 7.3 Complete
+### III. Complete
 
 <dl><dd>
 
@@ -244,7 +244,7 @@ POST /uploads/:id/complete { "parts": [ { "number", "etag" } ] } (multipart: eve
 
 </dd></dl>
 
-### 7.4 Refresh, abort, media
+### IV. Refresh, abort, media
 
 <dl><dd>
 
@@ -258,7 +258,7 @@ POST /uploads/:id/complete { "parts": [ { "number", "etag" } ] } (multipart: eve
 
 </dd></dl>
 
-## 8. Verify
+## H. Verify
 
 <dl><dd>
 
@@ -268,11 +268,11 @@ GET /verify/K7M2QX9HTP      (no token)
 ```
 
 - Server: public, rate limited per IP, constant delay, never returns the file, a URL, the uid or coordinates.
-- App: print `projectRef` (first 8 of the project id, upper case) in the report header and the code under each photo; wording per [01-field-work §12.5](01-field-work.md#125-verification-code).
+- App: print `projectRef` (first 8 of the project id, upper case) in the report header and the code under each photo; wording per [01-field-work §12.5](01-field-work.md#v-verification-code).
 
 </dd></dl>
 
-## 9. Realtime channel
+## I. Realtime channel
 
 <dl><dd>
 
@@ -288,11 +288,11 @@ GET /verify/K7M2QX9HTP      (no token)
 | `jobID` = the `uploadId` from begin | Match on it; ignore unknown ids |
 | Close `4000` no auth · `4001` token · `4003` foreign session · `4008` too many sockets | `4001` → refresh token, reconnect; others → log |
 
-- Trust `jobCompleted` only if its `sha256` equals the local hash. Protocol and client rules: [02-upload-sync §10](02-upload-sync.md#10-realtime-progress-channel).
+- Trust `jobCompleted` only if its `sha256` equals the local hash. Protocol and client rules: [02-upload-sync §10](02-upload-sync.md#d-realtime-progress-channel).
 
 </dd></dl>
 
-## 10. Push registration
+## J. Push registration
 
 <dl><dd>
 
@@ -301,14 +301,14 @@ POST /devices { "token": "<FCM registration token>", "platform": "ios" }   → {
 DELETE /devices/:token                                                   → { "removed": true }
 ```
 
-- Push goes through Firebase Cloud Messaging ([D21](00-overview.md#d21--firebase-cloud-messaging-for-push)); the APNs key lives in the Firebase project.
+- Push goes through Firebase Cloud Messaging ([D21](00-overview.md#xxi-d21--firebase-cloud-messaging-for-push)); the APNs key lives in the Firebase project.
 - `token` = `Messaging.messaging().token` (FCM), never the raw APNs token; no sandbox / production field: FCM reads it from the token.
 - Register after sign-in and on every token refresh (`MessagingDelegate`); remove on sign-out.
 - The server pushes once when the last upload of a session is verified: system alert + data `deepLink` (`sitelog://session/<id>`), `account` (hash of the uid — ignore if it is not the signed-in user).
 
 </dd></dl>
 
-## 11. Shared constants
+## K. Shared constants
 
 <dl><dd>
 
@@ -322,11 +322,11 @@ DELETE /devices/:token                                                   → { "
 | Tombstone retention | 90 days | `SyncConstants.tombstoneRetentionDays` |
 | WS auth timeout · max message | 5 s · 64 KiB | `RealtimeConstants.authTimeout` · `maxMessageBytes` |
 
-- A change to any of these is made in [site-log-be · 01-api §12](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#12-shared-constants) first, then on both sides.
+- A change to any of these is made in [site-log-be · 01-api §12](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#l-shared-constants) first, then on both sides.
 
 </dd></dl>
 
-## 12. Testing against a local backend
+## L. Testing against a local backend
 
 <dl><dd>
 
@@ -335,11 +335,11 @@ DELETE /devices/:token                                                   → { "
 
 </dd></dl>
 
-## 13. Team and roles
+## M. Team and roles
 
 <dl><dd>
 
-- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md); calls: [site-log-be · 01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#13-team).
+- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md); calls: [site-log-be · 01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team).
 
 | Client rule | Detail |
 |---|---|

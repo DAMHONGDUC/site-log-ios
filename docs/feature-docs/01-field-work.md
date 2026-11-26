@@ -18,20 +18,20 @@
 
 | Spec | Topic |
 |---|---|
-| [01](#01-projects-sessions-locations) | Projects, sessions, locations |
-| [02](#02-capture-pipeline) | Capture pipeline — session, metadata and hashing, pre-record buffer |
-| [03](#03-issues-and-before-after-pairing) | Issues and before-after pairing |
-| [06](#06-devicelink-ble-measuring-tools) | DeviceLink BLE measuring tools |
-| [11](#11-floor-plans-and-issue-pins) | Floor plans and issue pins |
-| [12](#12-annotation-and-verifiable-stamps) | Annotation, stamps, dictation, trusted time, verification code |
-| [13](#13-checklist-templates) | Checklist templates |
-- [Beginner terms](#beginner-terms)
+| [01](#b-projects-sessions-locations) | Projects, sessions, locations |
+| [02](#c-capture-pipeline) | Capture pipeline — session, metadata and hashing, pre-record buffer |
+| [03](#d-issues-and-before-after-pairing) | Issues and before-after pairing |
+| [06](#e-devicelink-ble-measuring-tools) | DeviceLink BLE measuring tools |
+| [11](#f-floor-plans-and-issue-pins) | Floor plans and issue pins |
+| [12](#g-annotation-and-verifiable-stamps) | Annotation, stamps, dictation, trusted time, verification code |
+| [13](#h-checklist-templates) | Checklist templates |
+- [Beginner terms](#a-beginner-terms)
 
 ---
 
 </dd></dl>
 
-## Beginner terms
+## A. Beginner terms
 
 <dl><dd>
 
@@ -42,7 +42,7 @@
 
 </dd></dl>
 
-## 01. Projects, sessions, locations
+## B. Projects, sessions, locations
 
 <dl><dd>
 
@@ -112,7 +112,7 @@ enum LocationTemplateLimits {
 
 </dd></dl>
 
-## 02. Capture pipeline
+## C. Capture pipeline
 
 <dl><dd>
 
@@ -128,7 +128,7 @@ before it reaches the DB.
 | GPS, `deviceModel`, `capturedAt`, `trustedTime`; SHA-256 on close | |
 | 30-second pre-record buffer | |
 
-### 02.1 Session and state
+### I. Session and state
 
 <dl><dd>
 
@@ -152,14 +152,14 @@ idle → configuring → ready → capturingPhoto → ready
 
 </dd></dl>
 
-### 02.2 Metadata and hashing
+### II. Metadata and hashing
 
 <dl><dd>
 
 | Field | Source | When unavailable |
 |---|---|---|
 | `capturedAt` | `Date()` at `didFinishProcessingPhoto` | Always present |
-| `trustedTime` | Clock + uptime + cached server offset ([12.4](#124-trusted-time)) | Degrades to `.deviceOnly` |
+| `trustedTime` | Clock + uptime + cached server offset ([12.4](#iv-trusted-time)) | Degrades to `.deviceOnly` |
 | GPS + accuracy | `CLLocationManager`, `.nearestTenMeters` | `nil`; a fix older than `locationStaleAfter` is `nil`, never wrong |
 | `sha256` | Streamed from the closed file | Always present |
 
@@ -191,7 +191,7 @@ func sha256(ofFileAt url: URL) throws -> String {
 
 </dd></dl>
 
-### 02.3 Pre-record buffer
+### III. Pre-record buffer
 
 <dl><dd>
 
@@ -243,7 +243,7 @@ enum HashConstants { static let streamingChunkBytes: Int = 1_048_576 }
 
 </dd></dl>
 
-## 03. Issues and before-after pairing
+## D. Issues and before-after pairing
 
 <dl><dd>
 
@@ -261,7 +261,7 @@ shoot verification, render the pair in the PDF.
 | Carry-over of open issues; pairing and closure by verification photo | |
 | Phrase library, on-device dictation, voice notes | |
 
-### 03.1 Flows
+### I. Flows
 
 <dl><dd>
 
@@ -286,7 +286,7 @@ Close:   new Issue (status .verified, verification photo); old.resolvedByIssue =
 
 </dd></dl>
 
-### 03.2 Design
+### II. Design
 
 <dl><dd>
 
@@ -337,7 +337,7 @@ enum IssueDefaults {
 
 </dd></dl>
 
-## 06. DeviceLink BLE measuring tools
+## E. DeviceLink BLE measuring tools
 
 <dl><dd>
 
@@ -410,7 +410,7 @@ enum DeviceLinkConstants {
 
 </dd></dl>
 
-## 11. Floor plans and issue pins
+## F. Floor plans and issue pins
 
 <dl><dd>
 
@@ -494,7 +494,7 @@ enum PlanConstants {
 
 </dd></dl>
 
-## 12. Annotation and verifiable stamps
+## G. Annotation and verifiable stamps
 
 <dl><dd>
 
@@ -502,7 +502,7 @@ enum PlanConstants {
 
 **Rule:** the original file is never touched; markup is a separate layer; stamps are a derived copy.
 
-### 12.1 Annotation layer
+### I. Annotation layer
 
 <dl><dd>
 
@@ -528,7 +528,7 @@ enum AnnotationShape: Codable, Sendable, Equatable {
 
 </dd></dl>
 
-### 12.2 Stamped derivatives
+### II. Stamped derivatives
 
 <dl><dd>
 
@@ -538,7 +538,7 @@ enum AnnotationShape: Codable, Sendable, Equatable {
 
 </dd></dl>
 
-### 12.3 Dictation and voice notes
+### III. Dictation and voice notes
 
 <dl><dd>
 
@@ -548,7 +548,7 @@ enum AnnotationShape: Codable, Sendable, Equatable {
 
 </dd></dl>
 
-### 12.4 Trusted time
+### IV. Trusted time
 
 <dl><dd>
 
@@ -573,12 +573,12 @@ struct TrustedTimestamp: Codable, Sendable {
 
 </dd></dl>
 
-### 12.5 Verification code
+### V. Verification code
 
 <dl><dd>
 
 - On upload completion the backend records the hash and returns a short code.
-- Printed under each image; resolvable at `GET /verify/:code` ([03-backend §8](03-backend.md#8-verify)).
+- Printed under each image; resolvable at `GET /verify/:code` ([03-backend §8](03-backend.md#h-verify)).
 
 | State | Meaning | Report wording |
 |---|---|---|
@@ -625,7 +625,7 @@ enum TrustedTimeConstants {
 
 </dd></dl>
 
-## 13. Checklist templates
+## H. Checklist templates
 
 <dl><dd>
 
@@ -682,7 +682,7 @@ final class ChecklistResultModel {
 
 - A run stores its own results; editing a template never rewrites completed runs.
 - Flow: pick a template (recent first) → one row per item `[✓ Pass] [✕ Fail] [– N/A]` → fail opens
-  the camera if required and prefills the issue sheet ([03](#03-issues-and-before-after-pairing)) →
+  the camera if required and prefills the issue sheet ([03](#d-issues-and-before-after-pairing)) →
   header progress "14/22"; finish at 100% answered. One tap per item in the common case; runs are
   resumable.
 - Built-ins (handover: living room, bedroom, bathroom, kitchen, balcony; electrical; plumbing;
